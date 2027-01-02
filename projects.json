@@ -1,0 +1,82 @@
+{
+ "site": {
+  "tagline": "⬇ Built for myself. Help yourself",
+  "x": "https://x.com/hany_sul",
+  "email": "hani-a-@hotmail.com",
+  "support": "https://ko-fi.com/hanisul/5"
+ },
+ "projects": [
+  {
+   "id": "bookmark-hub",
+   "title": "Bookmark Hub",
+   "os": [
+    "android"
+   ],
+   "link": "https://github.com/hani-sul/BookmarkHub",
+   "tweet": "https://x.com/hany_sul/status/2133534330810970137?s=19",
+   "desc": "كل محفوظاتك في مكان واحد. تشارك الرابط مع التطبيق، وهو يجيب العنوان والصورة والنص ويرتّبه لك حسب المنصة والموضوع، وتقدر تشوفه بدون إنترنت.",
+   "image": "images/bookmark-hub-myanibth.webp",
+   "thumb": "images/bookmark-hub-myanibth-s.webp"
+  },
+  {
+   "id": "librarium",
+   "title": "Librarium 📚",
+   "os": [
+    "android"
+   ],
+   "link": "https://github.com/hani-sul/librarium",
+   "tweet": "https://x.com/hany_sul/status/2135680647964352982?s=19",
+   "desc": "قارئ كتب شاشته الرئيسية غرفة مكتبة فيكتورية، وأدواته هي أشياء الغرفة نفسها: النافذة تضيف الكتب، والمصباح للوضع الليلي، والساعة تحسب وقت قراءتك.\nيفتح PDF وEPUB وCBZ وTXT.",
+   "image": "images/librarium-myanmnvy.webp",
+   "thumb": "images/librarium-myanmnvy-s.webp"
+  },
+  {
+   "id": "mawqoot",
+   "title": "موقوت",
+   "os": [
+    "android"
+   ],
+   "link": "https://github.com/hani-sul/Mawqoot",
+   "tweet": "https://x.com/hany_sul/status/2133064705392459987?s=19",
+   "desc": "ويدجتات زجاجية لشاشتك الرئيسية: مواقيت الصلاة والأذان والمصحف والأذكار في تطبيق واحد خفيف.\nبدون إعلانات ولا حسابات ولا تتبّع.",
+   "image": "images/mawqoot-myannywt.webp",
+   "thumb": "images/mawqoot-myannywt-s.webp"
+  },
+  {
+   "id": "pmy6cy714",
+   "image": "images/pmy6cy714-myehwx1l.webp",
+   "title": "WatchPick 🍿",
+   "os": [
+    "telegram"
+   ],
+   "link": "https://t.me/WatchPick_bot",
+   "tweet": "",
+   "desc": "بوت تيليجرام تفاعلي يساعدك تختار فيلمك أو مسلسلك القادم بسهولة، سواء بالاختيار العشوائي أو حسب التصنيف. اكتشف أعمالاً جديدة، وتخلّص من حيرة المشاهدة!",
+   "thumb": "images/pmy6cy714-myehwx1l-s.webp"
+  },
+  {
+   "id": "pmy6co8hz",
+   "image": "images/pmy6co8hz-myanq2gh.webp",
+   "title": "بوت آيه AyahQ",
+   "os": [
+    "telegram"
+   ],
+   "link": "https://t.me/Mos7f_bot",
+   "tweet": "",
+   "desc": "بوت تيليجرام بسيط يهدف إلى تسهيل الوصول إلى الآيات القرآنية، من خلال عرض آية عشوائية عند الطلب، مع إمكانية تفعيل تذكير تلقائي يرسل آية كل 6 ساعات أو إيقافه في أي وقت",
+   "thumb": "images/pmy6co8hz-myanq2gh-s.webp"
+  },
+  {
+   "id": "wakz",
+   "title": "وكز",
+   "os": [
+    "android"
+   ],
+   "link": "https://github.com/hani-sul/Wakz",
+   "tweet": "",
+   "desc": "يتابع حالة الخدمات والمنصات الرقمية: الألعاب والذكاء الاصطناعي والخدمات السحابية وغيرها، مع أدوات لقياس اتصالك.",
+   "image": "images/wakz-myanqncn.webp",
+   "thumb": "images/wakz-myanqncn-s.webp"
+  }
+ ]
+}

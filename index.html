@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-FOblQSNM5rKzFX7oMxwhWol7YzuvXSeZRdRpegaxfaA='; style-src 'unsafe-inline'; font-src 'self'; worker-src 'self'; img-src 'self' data: blob: https://raw.githubusercontent.com; connect-src 'self' https://api.github.com; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Sketchpad</title>
+<meta name="description" content="Built for myself. Help yourself.">
+<meta name="theme-color" content="#040a1f">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta property="og:type" content="website">
+<meta property="og:title" content="@hany_sul">
+<meta property="og:description" content="Built for myself. Help yourself.">
+<meta property="og:url" content="https://hani-sul.github.io/">
+<meta property="og:image" content="https://hani-sul.github.io/assets/share-5.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Built for myself. Help yourself.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@hany_sul">
+<meta name="twitter:title" content="@hany_sul">
+<meta name="twitter:description" content="Built for myself. Help yourself.">
+<meta name="twitter:image" content="https://hani-sul.github.io/assets/share-5.jpg">
+<meta name="twitter:image:alt" content="Built for myself. Help yourself.">
+<link rel="preload" href="assets/font-arabic-04d15959.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" type="image/png" href="assets/sketchpad-192.png">
+<link rel="apple-touch-icon" href="assets/sketchpad-180.png">
+<link rel="manifest" href="sketchpad.webmanifest?v=2">
+<meta name="apple-mobile-web-app-title" content="Sketchpad">
+<style>
+@font-face{font-family:Readex;src:url(assets/font-arabic-04d15959.woff2) format("woff2");font-weight:400 600;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+200C-200E,U+FB50-FDFF,U+FE70-FEFC}
+@font-face{font-family:Readex;src:url(assets/font-latin-7ae1f737.woff2) format("woff2");font-weight:400 600;font-display:swap;unicode-range:U+0000-00FF,U+2013-2014,U+2018-201D,U+2022,U+2026}
+:root{color-scheme:dark;--bg:#02050f;--ink:#f2f6ff;--soft:#b3c2e4;--sky:#86b6ff;--red:#ffa19a;--glass:linear-gradient(155deg,#ffffff2e,#ffffff0d 42%,#ffffff1a);--edge:inset 0 0 14px #ffffff1c,inset 0 10px 18px -12px #ffffff59,inset 0 -10px 18px -14px #ffffff38}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{background:var(--bg)}
+body{margin:0;min-height:100dvh;color:var(--ink);font:400 16px/1.7 Readex,system-ui,sans-serif;-webkit-tap-highlight-color:transparent;overflow-x:clip}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(#040a1f,#040a1f00 150px),radial-gradient(75% 34% at 95% 9%,#1b459f8a,transparent),radial-gradient(70% 36% at 0 38%,#0c2a7873,transparent),radial-gradient(75% 38% at 100% 78%,#0a45704f,transparent),radial-gradient(80% 30% at 10% 104%,#1f368f66,transparent),linear-gradient(#040a1f,#02050f)}
+/* bright rim that catches light on two corners, like a lens edge */
+.pane::after,.go a::after,.x::after,.bar::after,.btn:not(.main)::after,.plat button::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.3px;background:linear-gradient(135deg,#fffffff0,#ffffff38 26%,#ffffff14 50%,#ffffff2e 74%,#ffffffb8);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);pointer-events:none}
+.go a,.x,.btn,.plat button{position:relative}
+body:not(.owner){-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+body:not(.owner) img{pointer-events:none;-webkit-user-drag:none}
+input,textarea{-webkit-touch-callout:default;-webkit-user-select:text;user-select:text}
+a{color:inherit}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer}
+svg{display:block}
+:focus-visible{outline:2px solid var(--sky);outline-offset:3px}
+.wrap{max-width:1080px;margin:auto;padding:0 16px}
+header{padding:38px 4px 42px}
+h1{font-size:clamp(17px,4.5vw,21px);line-height:1.75;font-weight:500;margin:0;max-width:34ch;text-wrap:balance}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:38px 14px}
+@media(min-width:700px){.grid{grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:52px 26px}header{padding:64px 4px 34px}}
+.card{display:block;align-self:start;width:100%;min-width:0;padding:0;border:0;background:none;text-align:center;border-radius:32px;transition:transform .35s cubic-bezier(.2,.9,.3,1.2);animation:rise .6s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--n)*70ms)}
+.pane{position:relative;z-index:0;display:block;padding:9px;border-radius:32px;background:var(--glass);box-shadow:var(--edge),0 22px 40px -22px #000}
+.card:active{transform:scale(.965)}
+@media(hover:hover){.card:hover{transform:translateY(-6px)}}
+@keyframes rise{from{opacity:0;transform:translateY(26px) scale(.96)}}
+.glow{position:absolute;inset:14% -14px -13%;z-index:-1;opacity:.62;pointer-events:none}
+.glow canvas{display:block;width:100%;height:100%}
+.cover{display:block;overflow:hidden;background:#0c1a42}
+.card .cover{aspect-ratio:4/5;border-radius:24px}
+.cover img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.cover{position:relative}
+.soft{position:absolute;inset:0;width:100%;height:100%}
+.cover.tall img{-webkit-mask:linear-gradient(90deg,#0000 calc(50% - var(--w)),#000 calc(56% - var(--w)),#000 calc(44% + var(--w)),#0000 calc(50% + var(--w)));mask:linear-gradient(90deg,#0000 calc(50% - var(--w)),#000 calc(56% - var(--w)),#000 calc(44% + var(--w)),#0000 calc(50% + var(--w)))}
+.cover.wide img{-webkit-mask:linear-gradient(#0000 calc(50% - var(--w)),#000 calc(55% - var(--w)),#000 calc(45% + var(--w)),#0000 calc(50% + var(--w)));mask:linear-gradient(#0000 calc(50% - var(--w)),#000 calc(55% - var(--w)),#000 calc(45% + var(--w)),#0000 calc(50% + var(--w)))}
+.cover.whole img{position:relative;object-fit:contain;object-position:center}
+.letter{display:grid;place-items:center;height:100%;font-size:64px;font-weight:600;color:var(--sky)}
+.peek{position:absolute;z-index:2;inset:0 34px auto;height:0;display:flex;justify-content:space-between;align-items:flex-end;pointer-events:none;--s:29px}
+.peek.far{justify-content:flex-end}
+/* wide screens: every logo starts from the left */
+@media(min-width:510px){.peek,.peek.far{direction:ltr;justify-content:space-between}}
+.peek.n3{--s:27px}.peek.n4{--s:24px;inset-inline:32px}.peek.n5{--s:21px;inset-inline:30px}
+.pk{position:relative;flex:none;display:block;--up:36%}
+.clip{display:block;overflow:hidden;padding:20px 12px 0;margin:-20px -12px 0}
+.mv{display:block;transform:translateY(var(--up));transform-origin:50% 100%}
+.mv svg{width:var(--s);height:auto;max-height:calc(var(--s)*1.05);filter:drop-shadow(0 0 5px #0006)}
+/* the two little grips on the glass edge */
+.pk::before,.pk::after{content:"";position:absolute;bottom:-4px;width:5px;height:8px;border-radius:4px;background:currentColor;box-shadow:inset 0 1px 1px #ffffff80,0 2px 3px #0007;left:3px;z-index:1}
+.pk::after{left:auto;right:3px}
+.pk-android{--up:4%}.pk-docker{--up:18%}.pk-telegram{--up:26%}.pk-macos{--up:24%}.pk-json{--up:12%}.pk-script{--up:30%}.pk-tv{--up:28%}
+.peek:not(.go-peek) .mv{transform:translateY(112%)}
+.go-peek .mv{animation:pop .7s cubic-bezier(.2,1.5,.4,1) calc(.45s + var(--n)*70ms + var(--i)*160ms) backwards,var(--act,sway) var(--t,5s) ease-in-out calc(1.6s + var(--n)*180ms + var(--i)*700ms) 4}
+.go-peek .pk::before,.go-peek .pk::after{animation:grip .3s ease-out calc(.3s + var(--n)*70ms + var(--i)*160ms) backwards}
+@keyframes pop{from{transform:translateY(112%)}}
+@keyframes grip{from{transform:translateY(-6px) scale(0)}}
+.pk-android{--act:look}.pk-ios{--act:hop}.pk-windows{--act:pane}.pk-macos{--act:lid}.pk-linux{--act:waddle}.pk-web{--act:roll}.pk-addon{--act:snap}.pk-manifest{--act:slip}
+.pk-json{--act:squeeze}.pk-docker{--act:waves}.pk-telegram{--act:fly}.pk-python{--act:slither}.pk-server{--act:hum}.pk-script{--act:type}.pk-ai{--act:twinkle}.pk-tv{--act:flick}
+@keyframes look{0%,12%,88%,100%{transform:translateY(var(--up))}24%,38%{transform:translateY(var(--up)) rotate(-13deg)}52%,66%{transform:translateY(var(--up)) rotate(13deg)}76%{transform:translateY(60%)}}
+@keyframes hop{0%,30%,62%,100%{transform:translateY(var(--up))}38%{transform:translateY(50%) scale(1.08,.9)}46%{transform:translateY(4%) scale(.95,1.06) rotate(8deg)}55%{transform:translateY(42%) scale(1.05,.95)}}
+@keyframes pane{0%,25%,75%,100%{transform:translateY(var(--up))}40%{transform:translateY(var(--up)) scaleX(.12)}55%{transform:translateY(20%) scaleX(1.06)}}
+@keyframes lid{0%,25%,80%,100%{transform:translateY(var(--up))}42%{transform:translateY(var(--up)) scaleY(.2)}58%{transform:translateY(12%) scaleY(1.05)}}
+@keyframes waddle{0%,20%,80%,100%{transform:translateY(var(--up))}30%,50%{transform:translate(-3px,24%) rotate(-11deg)}40%,60%{transform:translate(3px,24%) rotate(11deg)}70%{transform:translateY(24%) rotate(-5deg)}}
+@keyframes roll{0%,20%{transform:translateY(var(--up)) rotate(0);transform-origin:50% 50%}70%,100%{transform:translateY(var(--up)) rotate(360deg);transform-origin:50% 50%}}
+@keyframes snap{0%,25%,70%,100%{transform:translateY(var(--up))}38%{transform:translate(4px,8%) rotate(24deg)}50%{transform:translate(-1px,44%) rotate(-5deg)}}
+@keyframes slip{0%,25%,80%,100%{transform:translateY(var(--up))}45%,60%{transform:translateY(6%) rotate(-3deg)}}
+@keyframes squeeze{0%,25%,75%,100%{transform:translateY(var(--up))}40%{transform:translateY(var(--up)) scaleX(.72)}55%{transform:translateY(var(--up)) scaleX(1.14)}}
+@keyframes waves{0%,100%{transform:translateY(var(--up))}25%{transform:translate(-3px,4%) rotate(-7deg)}50%{transform:translateY(30%)}75%{transform:translate(3px,4%) rotate(7deg)}}
+@keyframes fly{0%,25%,80%,100%{transform:translateY(var(--up))}40%{transform:translate(-5px,52%) rotate(-10deg)}56%{transform:translate(5px,-4%) rotate(12deg)}}
+@keyframes slither{0%,20%,85%,100%{transform:translateY(var(--up))}35%{transform:translate(-3px,20%) skewX(9deg)}50%{transform:translate(3px,12%) skewX(-9deg)}65%{transform:translate(-2px,20%) skewX(6deg)}}
+@keyframes hum{0%,40%,60%,100%{transform:translateY(var(--up))}42%,48%,54%{transform:translate(-1.5px,var(--up))}45%,51%,57%{transform:translate(1.5px,var(--up))}}
+@keyframes type{0%,30%,100%{transform:translateY(var(--up))}36%,48%,60%{transform:translateY(46%)}42%,54%,66%{transform:translateY(20%)}}
+@keyframes twinkle{0%,25%,80%,100%{transform:translateY(var(--up))}42%{transform:translateY(var(--up)) scale(.7) rotate(-20deg)}58%{transform:translateY(10%) scale(1.12) rotate(14deg)}}
+@keyframes flick{0%,40%,60%,100%{transform:translateY(var(--up));opacity:1}44%,52%{opacity:.35}48%,56%{opacity:1}50%{transform:translateY(20%)}}
+@keyframes sway{0%,100%{transform:translateY(var(--up))}50%{transform:translateY(20%)}}
+.name{position:relative;display:block;margin:13px 2px 0;font-weight:500;font-size:16px;line-height:26px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.plat{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:6px 0 18px}
+.plat button{display:grid;justify-items:center;gap:4px;padding:11px 2px 7px;border:0;border-radius:18px;background:#ffffff0a;color:var(--soft);font-size:12px;line-height:1.5}
+.plat button::after{opacity:.3}
+.plat svg{width:26px;height:26px}
+.plat button[aria-pressed=true]{background:#ffffff33;color:var(--ink)}
+.plat button[aria-pressed=true]::after{opacity:1}
+.msg{color:var(--soft);padding:40px 0;grid-column:1/-1}
+footer{padding:44px 0 calc(40px + env(safe-area-inset-bottom));display:flex;justify-content:center;gap:clamp(2px,2.200vw,14px)}
+.owner footer{padding-bottom:calc(110px + env(safe-area-inset-bottom))}
+.ico{display:grid;place-items:center;width:54px;height:54px;background:none;border:0;padding:0;transition:transform .25s cubic-bezier(.2,.9,.3,1.4)}
+.ico:active{transform:scale(.86)}
+@media(hover:hover){.ico:hover{transform:translateY(-4px)}}
+.ico svg{width:30px;height:30px}
+#iX svg{width:19px;height:19px}
+dialog{border:0;color:var(--ink);padding:0;width:min(520px,100%);max-width:100%;max-height:92dvh;margin:auto auto 0;border-radius:34px 34px 0 0;overflow:auto;overscroll-behavior:contain;background:linear-gradient(165deg,#ffffff33,#0a173d80 30%,#050c2699);-webkit-backdrop-filter:blur(20px) saturate(1.9);backdrop-filter:blur(20px) saturate(1.9);box-shadow:inset 0 1.5px 0 #ffffffb0,inset 0 0 0 1px #ffffff33,inset 0 24px 40px -30px #ffffff80,0 -20px 60px #0008}
+dialog[open]{animation:up .38s cubic-bezier(.2,.85,.25,1)}
+@keyframes up{from{transform:translateY(70px);opacity:0}}
+@media(min-width:700px){dialog{margin:auto;border-radius:34px}}
+dialog::backdrop{background:#01030a66}
+#form,#site,#login{background:linear-gradient(170deg,#152a5eeb,#060e28f5 40%)}
+.in{padding:20px 20px calc(24px + env(safe-area-inset-bottom))}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}
+h2{margin:0;font-size:22px;line-height:1.4;font-weight:600;overflow-wrap:anywhere}
+.x{flex:none;display:grid;place-items:center;width:44px;height:44px;background:var(--glass);box-shadow:var(--edge);border:0;border-radius:50%;padding:0}
+.x svg{width:20px;height:20px}
+#sI{position:relative}
+#sI img{width:auto;max-width:100%;max-height:48dvh;margin:auto;display:block;border-radius:24px}
+#sI .cover{border-radius:24px;box-shadow:0 0 0 1px #a9c8ff33,0 24px 50px -20px #000}
+#sD{color:#d3def6;white-space:pre-line;overflow-wrap:anywhere;margin:18px 2px 22px}
+.go{display:flex;justify-content:center;gap:14px;margin-top:20px}
+.go a{display:grid;place-items:center;width:64px;height:64px;border-radius:21px;background:var(--glass);box-shadow:var(--edge);color:#fff;transition:transform .25s cubic-bezier(.2,.9,.3,1.3)}
+.go a:active{transform:scale(.95)}
+.go svg{width:30px;height:30px}.go .tw svg{width:25px;height:25px}
+.ways{display:grid;grid-template-columns:repeat(auto-fit,minmax(62px,1fr));gap:14px 6px}
+.ways>*{display:grid;justify-items:center;align-content:start;gap:8px;background:none;border:0;padding:0;text-align:center;text-decoration:none;font-size:13px;line-height:1.45;color:var(--ink)}
+.ways span{position:relative;display:grid;place-items:center;width:58px;height:58px;border-radius:20px;background:var(--glass);box-shadow:var(--edge),inset 0 0 0 1px #ffffff38;transition:transform .25s cubic-bezier(.2,.9,.3,1.3)}
+.ways>*:active span{transform:scale(.93)}
+.ways svg{width:27px;height:27px}
+.acts{display:grid;gap:10px}
+.btn{display:block;width:100%;text-align:center;border-radius:99px;padding:12px 18px;border:0;background:var(--glass);box-shadow:var(--edge);font-weight:500}
+.main{background:linear-gradient(#b4d1ff,#7fb0ff);color:#04102b;box-shadow:inset 0 1px 0 #fff9}
+.btn:disabled{opacity:.55;cursor:default}
+.danger{color:var(--red)}
+#sE{margin-top:16px}
+label{display:block;margin-bottom:16px;font-weight:500}
+label i{font-style:normal;font-weight:400;color:var(--soft);font-size:14px}
+input,textarea,select{display:block;width:100%;margin-top:6px;background:#040b2280;border:1px solid #a9c8ff38;border-radius:16px;padding:11px 14px;font-weight:400}
+input::placeholder{color:#8fa2cc}
+textarea{min-height:104px;resize:vertical}
+.pick{display:flex;align-items:center;gap:14px}
+.pick .cover{width:88px;aspect-ratio:4/5;flex:none;border-radius:20px;margin-top:6px}
+.pick .letter{font-size:34px}
+.pick input{border-style:dashed;min-width:0}
+.err{color:var(--red);margin:0 0 14px;overflow-wrap:anywhere}
+.bar{position:fixed;inset:auto 12px calc(12px + env(safe-area-inset-bottom));max-width:520px;margin:auto;padding:8px;border-radius:99px;background:linear-gradient(160deg,#ffffff38,#0a173d80);-webkit-backdrop-filter:blur(14px) saturate(1.9);backdrop-filter:blur(14px) saturate(1.9);box-shadow:var(--edge),0 16px 40px #000a;display:flex;gap:8px;z-index:2}
+.bar .btn{width:auto;white-space:nowrap}.bar .main{flex:1}
+#login{border-radius:34px;margin:auto;width:min(400px,calc(100% - 32px))}
+#login .in{padding:16px}
+.code{display:flex;align-items:center;gap:8px}
+.code input{margin:0;flex:1;min-width:0;height:50px;border-radius:99px;padding:0 18px}
+.code .main{flex:none;display:grid;place-items:center;width:50px;height:50px;padding:0}
+.code .main svg{width:22px;height:22px}
+#login .err{margin:12px 6px 0;text-align:center}
+#toast{position:fixed;inset:auto 16px calc(96px + env(safe-area-inset-bottom));margin:auto;width:fit-content;max-width:calc(100% - 32px);background:#e6eeff;color:#06122f;border-radius:20px;padding:10px 18px;z-index:3}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){dialog,.bar{background:#081434}}
+@media(prefers-reduced-motion:reduce){*,::before{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<h1 id="tag"></h1>
+</header>
+<main>
+<div class="grid" id="grid"><p class="msg">لحظة…</p></div>
+</main>
+<footer>
+<a class="ico" id="iX" target="_blank" rel="noopener" aria-label="حسابي في X" title="حسابي في X"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14.234 10.162 22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299-.929-1.329L3.076 1.56h3.182l5.965 8.532.929 1.329 7.754 11.09h-3.182z"/></svg></a>
+<a class="ico" id="iM" aria-label="راسلني بالبريد" title="راسلني بالبريد"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="6" width="28" height="21" rx="5.500" fill="#3f8cff"/><path d="M3 24.500 12.500 16h7l9.500 8.500A5.500 5.500 0 0 1 24.500 27h-17A5.500 5.500 0 0 1 3 24.500z" fill="#2468dd"/><path d="M2.600 9.200A5.500 5.500 0 0 1 7.500 6h17a5.500 5.500 0 0 1 4.900 3.200L18.300 18.100a3.700 3.700 0 0 1-4.600 0z" fill="#a9d0ff"/></svg></a>
+<a class="ico" id="iK" target="_blank" rel="noopener" aria-label="ادعمني" title="ادعمني"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M22 14h2.500a4.500 4.500 0 0 1 0 9H21" fill="none" stroke="#ffb35c" stroke-width="2.600"/><path d="M4 12h19v8.500a7.500 7.500 0 0 1-7.500 7.500h-4A7.500 7.500 0 0 1 4 20.500z" fill="#ffb35c"/><ellipse cx="13.500" cy="12.300" rx="9.500" ry="2.700" fill="#ffd9a6"/><ellipse cx="13.500" cy="12.500" rx="7.400" ry="1.700" fill="#7a3f1d"/><path d="M10 7.500c-1.500-1.700 1.500-2.600 0-4.500M16.500 7.500c-1.500-1.700 1.500-2.600 0-4.500" fill="none" stroke="#ffe7c9" stroke-width="1.900" stroke-linecap="round"/></svg></a>
+<button class="ico" id="iS" aria-label="مشاركة الصفحة" title="مشاركة الصفحة"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M10.500 14.300 21 8.700M10.500 17.700 21 23.300" stroke="#8ff0c8" stroke-width="2.600" stroke-linecap="round"/><circle cx="8.500" cy="16" r="4.800" fill="#34d399"/><circle cx="23" cy="7.700" r="4.300" fill="#5fe3b3"/><circle cx="23" cy="24.300" r="4.300" fill="#5fe3b3"/></svg></button>
+<button class="ico" id="enter" aria-label="Access"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M10 15v-4.500a6 6 0 0 1 12 0V15" fill="none" stroke="#c9d3f0" stroke-width="3"/><rect x="5.500" y="13.500" width="21" height="16" rx="5" fill="#ffd54d"/><path d="M5.500 23h21v1.500a5 5 0 0 1-5 5h-11a5 5 0 0 1-5-5z" fill="#f2b51f"/><circle cx="16" cy="20" r="2.200" fill="#5c4100"/><path d="M16 20.500v4" stroke="#5c4100" stroke-width="2.200" stroke-linecap="round"/></svg></button>
+</footer>
+</div>
+
+<div class="bar" id="bar" hidden>
+<button class="btn main" id="add">إضافة مشروع</button>
+<button class="btn" id="edsite">الواجهة</button>
+<button class="btn" id="out">خروج</button>
+</div>
+<div id="toast" role="status" hidden></div>
+
+<dialog id="show" aria-labelledby="sT"><div class="in">
+<div class="top"><h2 id="sT" dir="auto"></h2><button class="x" data-close aria-label="إغلاق"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+<div id="sI"></div><p id="sD" dir="auto"></p>
+<div class="go" id="sA"></div><button class="btn" id="sE" hidden>تعديل</button>
+</div></dialog>
+
+<dialog id="form" aria-labelledby="fH"><form class="in" novalidate>
+<div class="top"><h2 id="fH"></h2><button type="button" class="x" data-close aria-label="إلغاء"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+<label for="fImg">الصورة</label>
+<div class="pick" style="margin:-16px 0 16px"><span class="cover" id="fP"></span><input type="file" id="fImg" accept="image/*"></div>
+<label>العنوان<input id="fT" dir="auto" maxlength="80"></label>
+<div style="font-weight:500">الأنظمة <span style="font-weight:400;color:var(--soft);font-size:14px">اختر واحد أو أكثر</span></div><div class="plat" id="fO"></div>
+<label>رابط المشروع<input id="fL" dir="ltr" inputmode="url" placeholder="https://"></label>
+<label>رابط التغريدة <i>اختياري</i><input id="fW" dir="ltr" inputmode="url" placeholder="https://x.com/"></label>
+<label>الوصف <i>اختياري</i><textarea id="fD" dir="auto" maxlength="1500"></textarea></label>
+<p class="err" role="alert" hidden></p>
+<div class="acts"><button class="btn main" id="fS">حفظ ونشر</button>
+<button type="button" class="btn" id="fTop">انقله لأول الصفحة</button>
+<button type="button" class="btn danger" id="fX">حذف المشروع</button></div>
+</form></dialog>
+
+<dialog id="site" aria-labelledby="wH"><form class="in" novalidate>
+<div class="top"><h2 id="wH">واجهة الصفحة</h2><button type="button" class="x" data-close aria-label="إلغاء"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+<label>الوصف فوق<input id="wG" dir="auto" maxlength="160"></label>
+<label>رابط X<input id="wX" dir="ltr" inputmode="url"></label>
+<label>البريد<input id="wM" dir="ltr" type="email" autocapitalize="off"></label>
+<label>رابط الدعم<input id="wK" dir="ltr" inputmode="url"></label>
+<p class="err" role="alert" hidden></p>
+<div class="acts"><button class="btn main">حفظ ونشر</button><button type="button" class="btn danger" id="wF">امسح المفتاح من هذا الجهاز</button></div>
+</form></dialog>
+
+<dialog id="share" aria-labelledby="hH"><div class="in">
+<div class="top"><h2 id="hH">مشاركة الصفحة</h2><button class="x" data-close aria-label="إغلاق"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+<div class="ways">
+<button id="hC"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.900" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4.500 4.500 0 0 0 6.400 0l3-3A4.500 4.500 0 0 0 13 4.600l-1 1M14 10a4.500 4.500 0 0 0-6.400 0l-3 3A4.500 4.500 0 0 0 11 19.400l1-1"/></svg></span>نسخ الرابط</button>
+<a id="hW" target="_blank" rel="noopener"><span><svg viewBox="0 0 24 24" fill="#4be07c" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></span>واتساب</a>
+<a id="hT" target="_blank" rel="noopener"><span></span>تيليجرام</a>
+<a id="hX" target="_blank" rel="noopener"><span></span>X</a>
+<button id="hM"><span><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></span>تطبيقات أكثر</button>
+</div></div></dialog>
+
+<dialog id="login" aria-label="Access"><form class="in" novalidate dir="ltr">
+<div class="code"><input id="lK" type="password" name="password" autocomplete="current-password" autocapitalize="off" spellcheck="false" placeholder="Enter code" aria-label="Enter code"><button class="btn main" aria-label="Continue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><button type="button" class="x" data-close aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+<p class="err" role="alert" hidden></p>
+</form></dialog>
+
+<template id="tG"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M10.226 17.284c-2.965-.36-5.054-2.493-5.054-5.256 0-1.123.404-2.336 1.078-3.144-.292-.741-.247-2.314.09-2.965.898-.112 2.111.36 2.83 1.01.853-.269 1.752-.404 2.853-.404 1.1 0 1.999.135 2.807.382.696-.629 1.932-1.1 2.83-.988.315.606.36 2.179.067 2.942.72.854 1.101 2 1.101 3.167 0 2.763-2.089 4.852-5.098 5.234.763.494 1.28 1.572 1.28 2.807v2.336c0 .674.561 1.056 1.235.786 4.066-1.55 7.255-5.615 7.255-10.646C23.5 6.188 18.334 1 11.978 1 5.62 1 .5 6.188.5 12.545c0 4.986 3.167 9.12 7.435 10.669.606.225 1.19-.18 1.19-.786V20.63a2.9 2.9 0 0 1-1.078.224c-1.483 0-2.359-.808-2.987-2.313-.247-.607-.517-.966-1.034-1.033-.27-.023-.359-.135-.359-.27 0-.27.45-.471.898-.471.652 0 1.213.404 1.797 1.235.45.651.921.943 1.483.943.561 0 .92-.202 1.437-.719.382-.381.674-.718.944-.943"/></svg></template><template id="tX"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14.234 10.162 22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299-.929-1.329L3.076 1.56h3.182l5.965 8.532.929 1.329 7.754 11.09h-3.182z"/></svg></template><template id="os-android" data-b="2 6.73 20 11.27" data-n="أندرويد"><svg viewBox="0 0 24 24" fill="#3ddc84" aria-hidden="true"><path d="M16.61 15.15C16.15 15.15 15.77 14.78 15.77 14.32S16.15 13.5 16.61 13.5H16.61C17.07 13.5 17.45 13.86 17.45 14.32C17.45 14.78 17.07 15.15 16.61 15.15M7.41 15.15C6.95 15.15 6.57 14.78 6.57 14.32C6.57 13.86 6.95 13.5 7.41 13.5H7.41C7.87 13.5 8.24 13.86 8.24 14.32C8.24 14.78 7.87 15.15 7.41 15.15M16.91 10.14L18.58 7.26C18.67 7.09 18.61 6.88 18.45 6.79C18.28 6.69 18.07 6.75 18 6.92L16.29 9.83C14.95 9.22 13.5 8.9 12 8.91C10.47 8.91 9 9.24 7.73 9.82L6.04 6.91C5.95 6.74 5.74 6.68 5.57 6.78C5.4 6.87 5.35 7.08 5.44 7.25L7.1 10.13C4.25 11.69 2.29 14.58 2 18H22C21.72 14.59 19.77 11.7 16.91 10.14H16.91Z"/></svg></template><template id="os-ios" data-b="3.86 2 16.23 20" data-n="آيفون"><svg viewBox="0 0 24 24" fill="#f4f6fb" aria-hidden="true"><path d="M18.71,19.5C17.88,20.74 17,21.95 15.66,21.97C14.32,22 13.89,21.18 12.37,21.18C10.84,21.18 10.37,21.95 9.1,22C7.79,22.05 6.8,20.68 5.96,19.47C4.25,17 2.94,12.45 4.7,9.39C5.57,7.87 7.13,6.91 8.82,6.88C10.1,6.86 11.32,7.75 12.11,7.75C12.89,7.75 14.37,6.68 15.92,6.84C16.57,6.87 18.39,7.1 19.56,8.82C19.47,8.88 17.39,10.1 17.41,12.63C17.44,15.65 20.06,16.66 20.09,16.67C20.06,16.74 19.67,18.11 18.71,19.5M13,3.5C13.73,2.67 14.94,2.04 15.94,2C16.07,3.17 15.6,4.35 14.9,5.19C14.21,6.04 13.07,6.7 11.95,6.61C11.8,5.46 12.36,4.26 13,3.5Z"/></svg></template><template id="os-windows" data-b="3 3 17 19" data-n="ويندوز"><svg viewBox="0 0 24 24" fill="#3fa9ff" aria-hidden="true"><path d="M3,12V6.75L9,5.43V11.91L3,12M20,3V11.75L10,11.9V5.21L20,3M3,13L9,13.09V19.9L3,18.75V13M20,13.25V22L10,20.09V13.1L20,13.25Z"/></svg></template><template id="os-macos" data-b="0.8 3 22.4 17.8" data-n="ماك"><svg viewBox="0 0 24 24" fill="#d3dbef" aria-hidden="true"><path fill-rule="evenodd" d="M5 3h14a2.500 2.500 0 0 1 2.500 2.500V17h-19V5.500A2.500 2.500 0 0 1 5 3zm0 1.700a.8.8 0 0 0-.8.8v9.800h15.600V5.500a.8.8 0 0 0-.8-.8z"/><path d="M.8 18.200h22.400v.6a2 2 0 0 1-2 2H2.800a2 2 0 0 1-2-2z"/><path transform="translate(6.240 3.900) scale(.48)" d="M18.71,19.5C17.88,20.74 17,21.95 15.66,21.97C14.32,22 13.89,21.18 12.37,21.18C10.84,21.18 10.37,21.95 9.1,22C7.79,22.05 6.8,20.68 5.96,19.47C4.25,17 2.94,12.45 4.7,9.39C5.57,7.87 7.13,6.91 8.82,6.88C10.1,6.86 11.32,7.75 12.11,7.75C12.89,7.75 14.37,6.68 15.92,6.84C16.57,6.87 18.39,7.1 19.56,8.82C19.47,8.88 17.39,10.1 17.41,12.63C17.44,15.65 20.06,16.66 20.09,16.67C20.06,16.74 19.67,18.11 18.71,19.5M13,3.5C13.73,2.67 14.94,2.04 15.94,2C16.07,3.17 15.6,4.35 14.9,5.19C14.21,6.04 13.07,6.7 11.95,6.61C11.8,5.46 12.36,4.26 13,3.5Z"/></svg></template><template id="os-linux" data-b="2 2 20.01 20" data-n="لينكس"><svg viewBox="0 0 24 24" fill="#ffd35a" aria-hidden="true"><path d="M14.62,8.35C14.2,8.63 12.87,9.39 12.67,9.54C12.28,9.85 11.92,9.83 11.53,9.53C11.33,9.37 10,8.61 9.58,8.34C9.1,8.03 9.13,7.64 9.66,7.42C11.3,6.73 12.94,6.78 14.57,7.45C15.06,7.66 15.08,8.05 14.62,8.35M21.84,15.63C20.91,13.54 19.64,11.64 18,9.97C17.47,9.42 17.14,8.8 16.94,8.09C16.84,7.76 16.77,7.42 16.7,7.08C16.5,6.2 16.41,5.3 16,4.47C15.27,2.89 14,2.07 12.16,2C10.35,2.05 9,2.81 8.21,4.4C8,4.83 7.85,5.28 7.75,5.74C7.58,6.5 7.43,7.29 7.25,8.06C7.1,8.71 6.8,9.27 6.29,9.77C4.68,11.34 3.39,13.14 2.41,15.12C2.27,15.41 2.13,15.7 2.04,16C1.85,16.66 2.33,17.12 3.03,16.96C3.47,16.87 3.91,16.78 4.33,16.65C4.74,16.5 4.9,16.6 5,17C5.65,19.15 7.07,20.66 9.24,21.5C13.36,23.06 18.17,20.84 19.21,16.92C19.28,16.65 19.38,16.55 19.68,16.65C20.14,16.79 20.61,16.89 21.08,17C21.57,17.09 21.93,16.84 22,16.36C22.03,16.1 21.94,15.87 21.84,15.63"/></svg></template><template id="os-web" data-b="2 2 20 20" data-n="موقع"><svg viewBox="0 0 24 24" fill="#6fc8ff" aria-hidden="true"><path d="M16.36,14C16.44,13.34 16.5,12.68 16.5,12C16.5,11.32 16.44,10.66 16.36,10H19.74C19.9,10.64 20,11.31 20,12C20,12.69 19.9,13.36 19.74,14M14.59,19.56C15.19,18.45 15.65,17.25 15.97,16H18.92C17.96,17.65 16.43,18.93 14.59,19.56M14.34,14H9.66C9.56,13.34 9.5,12.68 9.5,12C9.5,11.32 9.56,10.65 9.66,10H14.34C14.43,10.65 14.5,11.32 14.5,12C14.5,12.68 14.43,13.34 14.34,14M12,19.96C11.17,18.76 10.5,17.43 10.09,16H13.91C13.5,17.43 12.83,18.76 12,19.96M8,8H5.08C6.03,6.34 7.57,5.06 9.4,4.44C8.8,5.55 8.35,6.75 8,8M5.08,16H8C8.35,17.25 8.8,18.45 9.4,19.56C7.57,18.93 6.03,17.65 5.08,16M4.26,14C4.1,13.36 4,12.69 4,12C4,11.31 4.1,10.64 4.26,10H7.64C7.56,10.66 7.5,11.32 7.5,12C7.5,12.68 7.56,13.34 7.64,14M12,4.03C12.83,5.23 13.5,6.57 13.91,8H10.09C10.5,6.57 11.17,5.23 12,4.03M18.92,8H15.97C15.65,6.75 15.19,5.55 14.59,4.44C16.43,5.07 17.96,6.34 18.92,8M12,2C6.47,2 2,6.5 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2Z"/></svg></template><template id="os-addon" data-b="2 1 21 21" data-n="إضافة"><svg viewBox="0 0 24 24" fill="#ff8fb4" aria-hidden="true"><path d="M20.5,11H19V7C19,5.89 18.1,5 17,5H13V3.5A2.5,2.5 0 0,0 10.5,1A2.5,2.5 0 0,0 8,3.5V5H4A2,2 0 0,0 2,7V10.8H3.5C5,10.8 6.2,12 6.2,13.5C6.2,15 5,16.2 3.5,16.2H2V20A2,2 0 0,0 4,22H7.8V20.5C7.8,19 9,17.8 10.5,17.8C12,17.8 13.2,19 13.2,20.5V22H17A2,2 0 0,0 19,20V16H20.5A2.5,2.5 0 0,0 23,13.5A2.5,2.5 0 0,0 20.5,11Z"/></svg></template><template id="os-manifest" data-b="4 2 19.86 22" data-n="مانيفست"><svg viewBox="0 0 24 24" fill="#c5a6ff" aria-hidden="true"><path d="M6 2C4.89 2 4 2.89 4 4V20A2 2 0 0 0 6 22H12.68A7 7 0 0 1 12 19A7 7 0 0 1 19 12A7 7 0 0 1 20 12.08V8L14 2H6M13 3.5L18.5 9H13V3.5M18 14C17.87 14 17.76 14.09 17.74 14.21L17.55 15.53C17.25 15.66 16.96 15.82 16.7 16L15.46 15.5C15.35 15.5 15.22 15.5 15.15 15.63L14.15 17.36C14.09 17.47 14.11 17.6 14.21 17.68L15.27 18.5C15.25 18.67 15.24 18.83 15.24 19C15.24 19.17 15.25 19.33 15.27 19.5L14.21 20.32C14.12 20.4 14.09 20.53 14.15 20.64L15.15 22.37C15.21 22.5 15.34 22.5 15.46 22.5L16.7 22C16.96 22.18 17.24 22.35 17.55 22.47L17.74 23.79C17.76 23.91 17.86 24 18 24H20C20.11 24 20.22 23.91 20.24 23.79L20.43 22.47C20.73 22.34 21 22.18 21.27 22L22.5 22.5C22.63 22.5 22.76 22.5 22.83 22.37L23.83 20.64C23.89 20.53 23.86 20.4 23.77 20.32L22.7 19.5C22.72 19.33 22.74 19.17 22.74 19C22.74 18.83 22.73 18.67 22.7 18.5L23.76 17.68C23.85 17.6 23.88 17.47 23.82 17.36L22.82 15.63C22.76 15.5 22.63 15.5 22.5 15.5L21.27 16C21 15.82 20.73 15.65 20.42 15.53L20.23 14.21C20.22 14.09 20.11 14 20 14H18M19 17.5C19.83 17.5 20.5 18.17 20.5 19C20.5 19.83 19.83 20.5 19 20.5C18.16 20.5 17.5 19.83 17.5 19C17.5 18.17 18.17 17.5 19 17.5Z"/></svg></template><template id="os-json" data-b="0 3 24 18" data-n="JSON"><svg viewBox="0 0 24 24" fill="#ffc24a" aria-hidden="true"><path d="M5,3H7V5H5V10A2,2 0 0,1 3,12A2,2 0 0,1 5,14V19H7V21H5C3.93,20.73 3,20.1 3,19V15A2,2 0 0,0 1,13H0V11H1A2,2 0 0,0 3,9V5A2,2 0 0,1 5,3M19,3A2,2 0 0,1 21,5V9A2,2 0 0,0 23,11H24V13H23A2,2 0 0,0 21,15V19A2,2 0 0,1 19,21H17V19H19V14A2,2 0 0,1 21,12A2,2 0 0,1 19,10V5H17V3H19M12,15A1,1 0 0,1 13,16A1,1 0 0,1 12,17A1,1 0 0,1 11,16A1,1 0 0,1 12,15M8,15A1,1 0 0,1 9,16A1,1 0 0,1 8,17A1,1 0 0,1 7,16A1,1 0 0,1 8,15M16,15A1,1 0 0,1 17,16A1,1 0 0,1 16,17A1,1 0 0,1 15,16A1,1 0 0,1 16,15Z"/></svg></template><template id="os-docker" data-b="2 4.83 20 14.34" data-n="Docker"><svg viewBox="0 0 24 24" fill="#3b9dff" aria-hidden="true"><path d="M21.81 10.25C21.75 10.21 21.25 9.82 20.17 9.82C19.89 9.82 19.61 9.85 19.33 9.9C19.12 8.5 17.95 7.79 17.9 7.76L17.61 7.59L17.43 7.86C17.19 8.22 17 8.63 16.92 9.05C16.72 9.85 16.84 10.61 17.25 11.26C16.76 11.54 15.96 11.61 15.79 11.61H2.62C2.28 11.61 2 11.89 2 12.24C2 13.39 2.18 14.54 2.58 15.62C3.03 16.81 3.71 17.69 4.58 18.23C5.56 18.83 7.17 19.17 9 19.17C9.79 19.17 10.61 19.1 11.42 18.95C12.54 18.75 13.62 18.36 14.61 17.79C15.43 17.32 16.16 16.72 16.78 16C17.83 14.83 18.45 13.5 18.9 12.35H19.09C20.23 12.35 20.94 11.89 21.33 11.5C21.59 11.26 21.78 10.97 21.92 10.63L22 10.39L21.81 10.25M3.85 11.24H5.61C5.69 11.24 5.77 11.17 5.77 11.08V9.5C5.77 9.42 5.7 9.34 5.61 9.34H3.85C3.76 9.34 3.69 9.41 3.69 9.5V11.08C3.7 11.17 3.76 11.24 3.85 11.24M6.28 11.24H8.04C8.12 11.24 8.2 11.17 8.2 11.08V9.5C8.2 9.42 8.13 9.34 8.04 9.34H6.28C6.19 9.34 6.12 9.41 6.12 9.5V11.08C6.13 11.17 6.19 11.24 6.28 11.24M8.75 11.24H10.5C10.6 11.24 10.67 11.17 10.67 11.08V9.5C10.67 9.42 10.61 9.34 10.5 9.34H8.75C8.67 9.34 8.6 9.41 8.6 9.5V11.08C8.6 11.17 8.66 11.24 8.75 11.24M11.19 11.24H12.96C13.04 11.24 13.11 11.17 13.11 11.08V9.5C13.11 9.42 13.05 9.34 12.96 9.34H11.19C11.11 9.34 11.04 9.41 11.04 9.5V11.08C11.04 11.17 11.11 11.24 11.19 11.24M6.28 9H8.04C8.12 9 8.2 8.91 8.2 8.82V7.25C8.2 7.16 8.13 7.09 8.04 7.09H6.28C6.19 7.09 6.12 7.15 6.12 7.25V8.82C6.13 8.91 6.19 9 6.28 9M8.75 9H10.5C10.6 9 10.67 8.91 10.67 8.82V7.25C10.67 7.16 10.61 7.09 10.5 7.09H8.75C8.67 7.09 8.6 7.15 8.6 7.25V8.82C8.6 8.91 8.66 9 8.75 9M11.19 9H12.96C13.04 9 13.11 8.91 13.11 8.82V7.25C13.11 7.16 13.04 7.09 12.96 7.09H11.19C11.11 7.09 11.04 7.15 11.04 7.25V8.82C11.04 8.91 11.11 9 11.19 9M11.19 6.72H12.96C13.04 6.72 13.11 6.65 13.11 6.56V5C13.11 4.9 13.04 4.83 12.96 4.83H11.19C11.11 4.83 11.04 4.89 11.04 5V6.56C11.04 6.64 11.11 6.72 11.19 6.72M13.65 11.24H15.41C15.5 11.24 15.57 11.17 15.57 11.08V9.5C15.57 9.42 15.5 9.34 15.41 9.34H13.65C13.57 9.34 13.5 9.41 13.5 9.5V11.08C13.5 11.17 13.57 11.24 13.65 11.24"/></svg></template><template id="os-telegram" data-b="0 0 24 24" data-n="تيليجرام"><svg viewBox="0 0 24 24" fill="#39b6f0" aria-hidden="true"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg></template><template id="os-python" data-b="2 2.5 20 20" data-n="Python"><svg viewBox="0 0 24 24" fill="#ffdf6b" aria-hidden="true"><path d="M19.14,7.5A2.86,2.86 0 0,1 22,10.36V14.14A2.86,2.86 0 0,1 19.14,17H12C12,17.39 12.32,17.96 12.71,17.96H17V19.64A2.86,2.86 0 0,1 14.14,22.5H9.86A2.86,2.86 0 0,1 7,19.64V15.89C7,14.31 8.28,13.04 9.86,13.04H15.11C16.69,13.04 17.96,11.76 17.96,10.18V7.5H19.14M14.86,19.29C14.46,19.29 14.14,19.59 14.14,20.18C14.14,20.77 14.46,20.89 14.86,20.89A0.71,0.71 0 0,0 15.57,20.18C15.57,19.59 15.25,19.29 14.86,19.29M4.86,17.5C3.28,17.5 2,16.22 2,14.64V10.86C2,9.28 3.28,8 4.86,8H12C12,7.61 11.68,7.04 11.29,7.04H7V5.36C7,3.78 8.28,2.5 9.86,2.5H14.14C15.72,2.5 17,3.78 17,5.36V9.11C17,10.69 15.72,11.96 14.14,11.96H8.89C7.31,11.96 6.04,13.24 6.04,14.82V17.5H4.86M9.14,5.71C9.54,5.71 9.86,5.41 9.86,4.82C9.86,4.23 9.54,4.11 9.14,4.11C8.75,4.11 8.43,4.23 8.43,4.82C8.43,5.41 8.75,5.71 9.14,5.71Z"/></svg></template><template id="os-server" data-b="3 1 18 22" data-n="سيرفر"><svg viewBox="0 0 24 24" fill="#8fe3d2" aria-hidden="true"><path d="M4,1H20A1,1 0 0,1 21,2V6A1,1 0 0,1 20,7H4A1,1 0 0,1 3,6V2A1,1 0 0,1 4,1M4,9H20A1,1 0 0,1 21,10V14A1,1 0 0,1 20,15H4A1,1 0 0,1 3,14V10A1,1 0 0,1 4,9M4,17H20A1,1 0 0,1 21,18V22A1,1 0 0,1 20,23H4A1,1 0 0,1 3,22V18A1,1 0 0,1 4,17M9,5H10V3H9V5M9,13H10V11H9V13M9,21H10V19H9V21M5,3V5H7V3H5M5,11V13H7V11H5M5,19V21H7V19H5Z"/></svg></template><template id="os-script" data-b="2 3 20 18" data-n="سكربت"><svg viewBox="0 0 24 24" fill="#b9ef7e" aria-hidden="true"><path d="M20,19V7H4V19H20M20,3A2,2 0 0,1 22,5V19A2,2 0 0,1 20,21H4A2,2 0 0,1 2,19V5C2,3.89 2.9,3 4,3H20M13,17V15H18V17H13M9.58,13L5.57,9H8.4L11.7,12.3C12.09,12.69 12.09,13.33 11.7,13.72L8.42,17H5.59L9.58,13Z"/></svg></template><template id="os-ai" data-b="1 1 22 22" data-n="ذكاء"><svg viewBox="0 0 24 24" fill="#dba6ff" aria-hidden="true"><path d="M19,1L17.74,3.75L15,5L17.74,6.26L19,9L20.25,6.26L23,5L20.25,3.75M9,4L6.5,9.5L1,12L6.5,14.5L9,20L11.5,14.5L17,12L11.5,9.5M19,15L17.74,17.74L15,19L17.74,20.25L19,23L20.25,20.25L23,19L20.25,17.74"/></svg></template><template id="os-tv" data-b="1 3 22 18" data-n="تلفزيون"><svg viewBox="0 0 24 24" fill="#ffa477" aria-hidden="true"><path d="M21,17H3V5H21M21,3H3A2,2 0 0,0 1,5V17A2,2 0 0,0 3,19H8V21H16V19H21A2,2 0 0,0 23,17V5A2,2 0 0,0 21,3Z"/></svg></template><template id="ln-googleplay"><svg viewBox="0 0 24 24" fill="#34d17b" aria-hidden="true"><path d="M22.018 13.298l-3.919 2.218-3.515-3.493 3.543-3.521 3.891 2.202a1.49 1.49 0 0 1 0 2.594zM1.337.924a1.486 1.486 0 0 0-.112.568v21.017c0 .217.045.419.124.6l11.155-11.087L1.337.924zm12.207 10.065l3.258-3.238L3.45.195a1.466 1.466 0 0 0-.946-.179l11.04 10.973zm0 2.067l-11 10.933c.298.036.612-.016.906-.183l13.324-7.54-3.23-3.21z"/></svg></template><template id="ln-appstore"><svg viewBox="0 0 24 24" fill="#3aa7ff" aria-hidden="true"><path d="M8.8086 14.9194l6.1107-11.0368c.0837-.1513.1682-.302.2437-.4584.0685-.142.1267-.2854.1646-.4403.0803-.3259.0588-.6656-.066-.9767-.1238-.3095-.3417-.5678-.6201-.7355a1.4175 1.4175 0 0 0-.921-.1924c-.3207.043-.6135.1935-.8443.4288-.1094.1118-.1996.2361-.2832.369-.092.1463-.175.2979-.259.4492l-.3864.6979-.3865-.6979c-.0837-.1515-.1667-.303-.2587-.4492-.0837-.1329-.1739-.2572-.2835-.369-.2305-.2353-.5233-.3857-.844-.429a1.4181 1.4181 0 0 0-.921.1926c-.2784.1677-.4964.426-.6203.7355-.1246.311-.1461.6508-.066.9767.038.155.0962.2984.1648.4403.0753.1564.1598.307.2437.4584l1.248 2.2543-4.8625 8.7825H2.0295c-.1676 0-.3351-.0007-.5026.0092-.1522.009-.3004.0284-.448.0714-.3108.0906-.5822.2798-.7783.548-.195.2665-.3006.5929-.3006.9279 0 .3352.1057.6612.3006.9277.196.2683.4675.4575.7782.548.1477.043.296.0623.4481.0715.1675.01.335.009.5026.009h13.0974c.0171-.0357.059-.1294.1-.2697.415-1.4151-.6156-2.843-2.0347-2.843zM3.113 18.5418l-.7922 1.5008c-.0818.1553-.1644.31-.2384.4705-.067.1458-.124.293-.1611.452-.0785.3346-.0576.6834.0645 1.0029.1212.3175.3346.583.607.7549.2727.172.5891.2416.9013.1975.3139-.044.6005-.1986.8263-.4402.1072-.1148.1954-.2424.2772-.3787.0902-.1503.1714-.3059.2535-.4612L6 19.4636c-.0896-.149-.9473-1.4704-2.887-.9218m20.5861-3.0056a1.4707 1.4707 0 0 0-.779-.5407c-.1476-.0425-.2961-.0616-.4483-.0705-.1678-.0099-.3352-.0091-.503-.0091H18.648l-4.3891-7.817c-.6655.7005-.9632 1.485-1.0773 2.1976-.1655 1.0333.0367 2.0934.546 3.0004l5.2741 9.3933c.084.1494.167.299.2591.4435.0837.131.1739.2537.2836.364.231.2323.5238.3809.8449.4232.3192.0424.643-.0244.9217-.1899.2784-.1653.4968-.4204.621-.7257.1246-.3072.146-.6425.0658-.9641-.0381-.1529-.0962-.2945-.165-.4346-.0753-.1543-.1598-.303-.2438-.4524l-1.216-2.1662h1.596c.1677 0 .3351.0009.5029-.009.1522-.009.3007-.028.4483-.0705a1.4707 1.4707 0 0 0 .779-.5407A1.5386 1.5386 0 0 0 24 16.452a1.539 1.539 0 0 0-.3009-.9158Z"/></svg></template><template id="ln-googlechrome"><svg viewBox="0 0 24 24" fill="#ffd04a" aria-hidden="true"><path d="M12 0C8.21 0 4.831 1.757 2.632 4.501l3.953 6.848A5.454 5.454 0 0 1 12 6.545h10.691A12 12 0 0 0 12 0zM1.931 5.47A11.943 11.943 0 0 0 0 12c0 6.012 4.42 10.991 10.189 11.864l3.953-6.847a5.45 5.45 0 0 1-6.865-2.29zm13.342 2.166a5.446 5.446 0 0 1 1.45 7.09l.002.001h-.002l-5.344 9.257c.206.01.413.016.621.016 6.627 0 12-5.373 12-12 0-1.54-.29-3.011-.818-4.364zM12 16.364a4.364 4.364 0 1 1 0-8.728 4.364 4.364 0 0 1 0 8.728Z"/></svg></template><template id="ln-firefoxbrowser"><svg viewBox="0 0 24 24" fill="#ff8a3c" aria-hidden="true"><path d="M8.824 7.287c.008 0 .004 0 0 0zm-2.8-1.4c.006 0 .003 0 0 0zm16.754 2.161c-.505-1.215-1.53-2.528-2.333-2.943.654 1.283 1.033 2.57 1.177 3.53l.002.02c-1.314-3.278-3.544-4.6-5.366-7.477-.091-.147-.184-.292-.273-.446a3.545 3.545 0 01-.13-.24 2.118 2.118 0 01-.172-.46.03.03 0 00-.027-.03.038.038 0 00-.021 0l-.006.001a.037.037 0 00-.01.005L15.624 0c-2.585 1.515-3.657 4.168-3.932 5.856a6.197 6.197 0 00-2.305.587.297.297 0 00-.147.37c.057.162.24.24.396.17a5.622 5.622 0 012.008-.523l.067-.005a5.847 5.847 0 011.957.222l.095.03a5.816 5.816 0 01.616.228c.08.036.16.073.238.112l.107.055a5.835 5.835 0 01.368.211 5.953 5.953 0 012.034 2.104c-.62-.437-1.733-.868-2.803-.681 4.183 2.09 3.06 9.292-2.737 9.02a5.164 5.164 0 01-1.513-.292 4.42 4.42 0 01-.538-.232c-1.42-.735-2.593-2.121-2.74-3.806 0 0 .537-2 3.845-2 .357 0 1.38-.998 1.398-1.287-.005-.095-2.029-.9-2.817-1.677-.422-.416-.622-.616-.8-.767a3.47 3.47 0 00-.301-.227 5.388 5.388 0 01-.032-2.842c-1.195.544-2.124 1.403-2.8 2.163h-.006c-.46-.584-.428-2.51-.402-2.913-.006-.025-.343.176-.389.206-.406.29-.787.616-1.136.974-.397.403-.76.839-1.085 1.303a9.816 9.816 0 00-1.562 3.52c-.003.013-.11.487-.19 1.073-.013.09-.026.181-.037.272a7.8 7.8 0 00-.069.667l-.002.034-.023.387-.001.06C.386 18.795 5.593 24 12.016 24c5.752 0 10.527-4.176 11.463-9.661.02-.149.035-.298.052-.448.232-1.994-.025-4.09-.753-5.844z"/></svg></template><template id="ln-fdroid"><svg viewBox="0 0 24 24" fill="#5aa9ff" aria-hidden="true"><path d="M20.472,10.081H3.528c-0.877,0-1.589,0.711-1.589,1.589v10.59c0,0.877,0.711,1.589,1.589,1.589h16.944 c0.877,0,1.589-0.711,1.589-1.589V11.67C22.061,10.792,21.349,10.081,20.472,10.081z M12,22.525c-3.066,0-5.56-2.494-5.56-5.56 s2.494-5.56,5.56-5.56c3.066,0,5.56,2.494,5.56,5.56S15.066,22.525,12,22.525z M12,12.411c-2.511,0-4.554,2.043-4.554,4.554 S9.489,21.519,12,21.519s4.554-2.043,4.554-4.554S14.511,12.411,12,12.411z M12,20.274c-1.563,0-2.881-1.103-3.221-2.568h1.67 c0.275,0.581,0.859,0.979,1.551,0.979c0.96,0,1.721-0.761,1.721-1.721c0-0.96-0.761-1.721-1.721-1.721 c-0.649,0-1.2,0.352-1.493,0.874H8.805c0.378-1.412,1.669-2.462,3.195-2.462c1.818,0,3.309,1.491,3.309,3.309 C15.309,18.783,13.818,20.274,12,20.274z M23.849,0.396c-0.001,0.001-0.002,0.002-0.002,0.003 c-0.002-0.002-0.004-0.003-0.006-0.005c0.001-0.001,0.002-0.003,0.004-0.004c-0.116-0.137-0.279-0.231-0.519-0.238 c-0.202,0.005-0.391,0.097-0.512,0.259l-1.818,2.353c-0.164-0.058-0.339-0.095-0.523-0.095H3.528c-0.184,0-0.358,0.038-0.523,0.095 L1.187,0.41c-0.121-0.162-0.31-0.253-0.512-0.259c-0.24,0.006-0.403,0.1-0.519,0.238c0.001,0.001,0.002,0.003,0.004,0.004 C0.157,0.395,0.155,0.397,0.153,0.399C0.153,0.398,0.152,0.397,0.151,0.396C0.085,0.474-0.146,0.822,0.139,1.22l1.909,2.471 C1.981,3.867,1.94,4.057,1.94,4.257v3.707c0,0.877,0.711,1.589,1.589,1.589h16.944c0.877,0,1.589-0.711,1.589-1.589V4.257 c0-0.2-0.041-0.39-0.109-0.566l1.909-2.471C24.146,0.822,23.915,0.474,23.849,0.396z M6.904,8.228c-0.987,0-1.787-0.8-1.787-1.787 s0.8-1.787,1.787-1.787s1.787,0.8,1.787,1.787S7.891,8.228,6.904,8.228z M17.229,8.228c-0.987,0-1.787-0.8-1.787-1.787 s0.8-1.787,1.787-1.787c0.987,0,1.787,0.8,1.787,1.787S18.216,8.228,17.229,8.228z"/></svg></template><template id="ln-gitlab"><svg viewBox="0 0 24 24" fill="#ff7a45" aria-hidden="true"><path d="m23.6004 9.5927-.0337-.0862L20.3.9814a.851.851 0 0 0-.3362-.405.8748.8748 0 0 0-.9997.0539.8748.8748 0 0 0-.29.4399l-2.2055 6.748H7.5375l-2.2057-6.748a.8573.8573 0 0 0-.29-.4412.8748.8748 0 0 0-.9997-.0537.8585.8585 0 0 0-.3362.4049L.4332 9.5015l-.0325.0862a6.0657 6.0657 0 0 0 2.0119 7.0105l.0113.0087.03.0213 4.976 3.7264 2.462 1.8633 1.4995 1.1321a1.0085 1.0085 0 0 0 1.2197 0l1.4995-1.1321 2.4619-1.8633 5.006-3.7489.0125-.01a6.0682 6.0682 0 0 0 2.0094-7.003z"/></svg></template><template id="ln-codeberg"><svg viewBox="0 0 24 24" fill="#5fb0f5" aria-hidden="true"><path d="M11.999.747A11.974 11.974 0 0 0 0 12.75c0 2.254.635 4.465 1.833 6.376L11.837 6.19c.072-.092.251-.092.323 0l4.178 5.402h-2.992l.065.239h3.113l.882 1.138h-3.674l.103.374h3.86l.777 1.003h-4.358l.135.483h4.593l.695.894h-5.038l.165.589h5.326l.609.785h-5.717l.182.65h6.038l.562.727h-6.397l.183.65h6.717A12.003 12.003 0 0 0 24 12.75 11.977 11.977 0 0 0 11.999.747zm3.654 19.104.182.65h5.326c.173-.204.353-.433.513-.65zm.385 1.377.18.65h3.563c.233-.198.485-.428.712-.65zm.383 1.377.182.648h1.203c.356-.204.685-.412 1.042-.648zz"/></svg></template><template id="ln-huggingface"><svg viewBox="0 0 24 24" fill="#ffd21e" aria-hidden="true"><path d="M12.025 1.13c-5.77 0-10.449 4.647-10.449 10.378 0 1.112.178 2.181.503 3.185.064-.222.203-.444.416-.577a.96.96 0 0 1 .524-.15c.293 0 .584.124.84.284.278.173.48.408.71.694.226.282.458.611.684.951v-.014c.017-.324.106-.622.264-.874s.403-.487.762-.543c.3-.047.596.06.787.203s.31.313.4.467c.15.257.212.468.233.542.01.026.653 1.552 1.657 2.54.616.605 1.01 1.223 1.082 1.912.055.537-.096 1.059-.38 1.572.637.121 1.294.187 1.967.187.657 0 1.298-.063 1.921-.178-.287-.517-.44-1.041-.384-1.581.07-.69.465-1.307 1.081-1.913 1.004-.987 1.647-2.513 1.657-2.539.021-.074.083-.285.233-.542.09-.154.208-.323.4-.467a1.08 1.08 0 0 1 .787-.203c.359.056.604.29.762.543s.247.55.265.874v.015c.225-.34.457-.67.683-.952.23-.286.432-.52.71-.694.257-.16.547-.284.84-.285a.97.97 0 0 1 .524.151c.228.143.373.388.43.625l.006.04a10.3 10.3 0 0 0 .534-3.273c0-5.731-4.678-10.378-10.449-10.378M8.327 6.583a1.5 1.5 0 0 1 .713.174 1.487 1.487 0 0 1 .617 2.013c-.183.343-.762-.214-1.102-.094-.38.134-.532.914-.917.71a1.487 1.487 0 0 1 .69-2.803m7.486 0a1.487 1.487 0 0 1 .689 2.803c-.385.204-.536-.576-.916-.71-.34-.12-.92.437-1.103.094a1.487 1.487 0 0 1 .617-2.013 1.5 1.5 0 0 1 .713-.174m-10.68 1.55a.96.96 0 1 1 0 1.921.96.96 0 0 1 0-1.92m13.838 0a.96.96 0 1 1 0 1.92.96.96 0 0 1 0-1.92M8.489 11.458c.588.01 1.965 1.157 3.572 1.164 1.607-.007 2.984-1.155 3.572-1.164.196-.003.305.12.305.454 0 .886-.424 2.328-1.563 3.202-.22-.756-1.396-1.366-1.63-1.32q-.011.001-.02.006l-.044.026-.01.008-.03.024q-.018.017-.035.036l-.032.04a1 1 0 0 0-.058.09l-.014.025q-.049.088-.11.19a1 1 0 0 1-.083.116 1.2 1.2 0 0 1-.173.18q-.035.029-.075.058a1.3 1.3 0 0 1-.251-.243 1 1 0 0 1-.076-.107c-.124-.193-.177-.363-.337-.444-.034-.016-.104-.008-.2.022q-.094.03-.216.087-.06.028-.125.063l-.13.074q-.067.04-.136.086a3 3 0 0 0-.135.096 3 3 0 0 0-.26.219 2 2 0 0 0-.12.121 2 2 0 0 0-.106.128l-.002.002a2 2 0 0 0-.09.132l-.001.001a1.2 1.2 0 0 0-.105.212q-.013.036-.024.073c-1.139-.875-1.563-2.317-1.563-3.203 0-.334.109-.457.305-.454m.836 10.354c.824-1.19.766-2.082-.365-3.194-1.13-1.112-1.789-2.738-1.789-2.738s-.246-.945-.806-.858-.97 1.499.202 2.362c1.173.864-.233 1.45-.685.64-.45-.812-1.683-2.896-2.322-3.295s-1.089-.175-.938.647 2.822 2.813 2.562 3.244-1.176-.506-1.176-.506-2.866-2.567-3.49-1.898.473 1.23 2.037 2.16c1.564.932 1.686 1.178 1.464 1.53s-3.675-2.511-4-1.297c-.323 1.214 3.524 1.567 3.287 2.405-.238.839-2.71-1.587-3.216-.642-.506.946 3.49 2.056 3.522 2.064 1.29.33 4.568 1.028 5.713-.624m5.349 0c-.824-1.19-.766-2.082.365-3.194 1.13-1.112 1.789-2.738 1.789-2.738s.246-.945.806-.858.97 1.499-.202 2.362c-1.173.864.233 1.45.685.64.451-.812 1.683-2.896 2.322-3.295s1.089-.175.938.647-2.822 2.813-2.562 3.244 1.176-.506 1.176-.506 2.866-2.567 3.49-1.898-.473 1.23-2.037 2.16c-1.564.932-1.686 1.178-1.464 1.53s3.675-2.511 4-1.297c.323 1.214-3.524 1.567-3.287 2.405.238.839 2.71-1.587 3.216-.642.506.946-3.49 2.056-3.522 2.064-1.29.33-4.568 1.028-5.713-.624"/></svg></template><template id="ln-npm"><svg viewBox="0 0 24 24" fill="#ff6b6b" aria-hidden="true"><path d="M1.763 0C.786 0 0 .786 0 1.763v20.474C0 23.214.786 24 1.763 24h20.474c.977 0 1.763-.786 1.763-1.763V1.763C24 .786 23.214 0 22.237 0zM5.13 5.323l13.837.019-.009 13.836h-3.464l.01-10.382h-3.456L12.04 19.17H5.113z"/></svg></template><template id="ln-steam"><svg viewBox="0 0 24 24" fill="#cfe3f7" aria-hidden="true"><path d="M11.979 0C5.678 0 .511 4.86.022 11.037l6.432 2.658c.545-.371 1.203-.59 1.912-.59.063 0 .125.004.188.006l2.861-4.142V8.91c0-2.495 2.028-4.524 4.524-4.524 2.494 0 4.524 2.031 4.524 4.527s-2.03 4.525-4.524 4.525h-.105l-4.076 2.911c0 .052.004.105.004.159 0 1.875-1.515 3.396-3.39 3.396-1.635 0-3.016-1.173-3.331-2.727L.436 15.27C1.862 20.307 6.486 24 11.979 24c6.627 0 11.999-5.373 11.999-12S18.605 0 11.979 0zM7.54 18.21l-1.473-.61c.262.543.714.999 1.314 1.25 1.297.539 2.793-.076 3.332-1.375.263-.63.264-1.319.005-1.949s-.75-1.121-1.377-1.383c-.624-.26-1.29-.249-1.878-.03l1.523.63c.956.4 1.409 1.5 1.009 2.455-.397.957-1.497 1.41-2.454 1.012H7.54zm11.415-9.303c0-1.662-1.353-3.015-3.015-3.015-1.665 0-3.015 1.353-3.015 3.015 0 1.665 1.35 3.015 3.015 3.015 1.663 0 3.015-1.35 3.015-3.015zm-5.273-.005c0-1.252 1.013-2.266 2.265-2.266 1.249 0 2.266 1.014 2.266 2.266 0 1.251-1.017 2.265-2.266 2.265-1.253 0-2.265-1.014-2.265-2.265z"/></svg></template><template id="ln-itchdotio"><svg viewBox="0 0 24 24" fill="#ff7d7d" aria-hidden="true"><path d="M3.13 1.338C2.08 1.96.02 4.328 0 4.95v1.03c0 1.303 1.22 2.45 2.325 2.45 1.33 0 2.436-1.102 2.436-2.41 0 1.308 1.07 2.41 2.4 2.41 1.328 0 2.362-1.102 2.362-2.41 0 1.308 1.137 2.41 2.466 2.41h.024c1.33 0 2.466-1.102 2.466-2.41 0 1.308 1.034 2.41 2.363 2.41 1.33 0 2.4-1.102 2.4-2.41 0 1.308 1.106 2.41 2.435 2.41C22.78 8.43 24 7.282 24 5.98V4.95c-.02-.62-2.082-2.99-3.13-3.612-3.253-.114-5.508-.134-8.87-.133-3.362 0-7.945.053-8.87.133zm6.376 6.477a2.74 2.74 0 0 1-.468.602c-.5.49-1.19.795-1.947.795a2.786 2.786 0 0 1-1.95-.795c-.182-.178-.32-.37-.446-.59-.127.222-.303.412-.486.59a2.788 2.788 0 0 1-1.95.795c-.092 0-.187-.025-.264-.052-.107 1.113-.152 2.176-.168 2.95v.005l-.006 1.167c.02 2.334-.23 7.564 1.03 8.85 1.952.454 5.545.662 9.15.663 3.605 0 7.198-.21 9.15-.664 1.26-1.284 1.01-6.514 1.03-8.848l-.006-1.167v-.004c-.016-.775-.06-1.838-.168-2.95-.077.026-.172.052-.263.052a2.788 2.788 0 0 1-1.95-.795c-.184-.178-.36-.368-.486-.59-.127.22-.265.412-.447.59a2.786 2.786 0 0 1-1.95.794c-.76 0-1.446-.303-1.948-.793a2.74 2.74 0 0 1-.468-.602 2.738 2.738 0 0 1-.463.602 2.787 2.787 0 0 1-1.95.794h-.16a2.787 2.787 0 0 1-1.95-.793 2.738 2.738 0 0 1-.464-.602zm-2.004 2.59v.002c.795.002 1.5 0 2.373.953.687-.072 1.406-.108 2.125-.107.72 0 1.438.035 2.125.107.873-.953 1.578-.95 2.372-.953.376 0 1.876 0 2.92 2.934l1.123 4.028c.832 2.995-.266 3.068-1.636 3.07-2.03-.075-3.156-1.55-3.156-3.025-1.124.184-2.436.276-3.748.277-1.312 0-2.624-.093-3.748-.277 0 1.475-1.125 2.95-3.156 3.026-1.37-.004-2.468-.077-1.636-3.072l1.122-4.027c1.045-2.934 2.545-2.934 2.92-2.934zM12 12.714c-.002.002-2.14 1.964-2.523 2.662l1.4-.056v1.22c0 .056.56.033 1.123.007.562.026 1.124.05 1.124-.008v-1.22l1.4.055C14.138 14.677 12 12.713 12 12.713z"/></svg></template><template id="ln-youtube"><svg viewBox="0 0 24 24" fill="#ff5252" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></template><template id="ln-discord"><svg viewBox="0 0 24 24" fill="#8d97ff" aria-hidden="true"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg></template><template id="ln-instagram"><svg viewBox="0 0 24 24" fill="#ff6fa5" aria-hidden="true"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg></template><template id="ln-tiktok"><svg viewBox="0 0 24 24" fill="#ffffff" aria-hidden="true"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg></template><template id="ln-reddit"><svg viewBox="0 0 24 24" fill="#ff7a45" aria-hidden="true"><path d="M12 0C5.373 0 0 5.373 0 12c0 3.314 1.343 6.314 3.515 8.485l-2.286 2.286C.775 23.225 1.097 24 1.738 24H12c6.627 0 12-5.373 12-12S18.627 0 12 0Zm4.388 3.199c1.104 0 1.999.895 1.999 1.999 0 1.105-.895 2-1.999 2-.946 0-1.739-.657-1.947-1.539v.002c-1.147.162-2.032 1.15-2.032 2.341v.007c1.776.067 3.4.567 4.686 1.363.473-.363 1.064-.58 1.707-.58 1.547 0 2.802 1.254 2.802 2.802 0 1.117-.655 2.081-1.601 2.531-.088 3.256-3.637 5.876-7.997 5.876-4.361 0-7.905-2.617-7.998-5.87-.954-.447-1.614-1.415-1.614-2.538 0-1.548 1.255-2.802 2.803-2.802.645 0 1.239.218 1.712.585 1.275-.79 2.881-1.291 4.64-1.365v-.01c0-1.663 1.263-3.034 2.88-3.207.188-.911.993-1.595 1.959-1.595Zm-8.085 8.376c-.784 0-1.459.78-1.506 1.797-.047 1.016.64 1.429 1.426 1.429.786 0 1.371-.369 1.418-1.385.047-1.017-.553-1.841-1.338-1.841Zm7.406 0c-.786 0-1.385.824-1.338 1.841.047 1.017.634 1.385 1.418 1.385.785 0 1.473-.413 1.426-1.429-.046-1.017-.721-1.797-1.506-1.797Zm-3.703 4.013c-.974 0-1.907.048-2.77.135-.147.015-.241.168-.183.305.483 1.154 1.622 1.964 2.953 1.964 1.33 0 2.47-.81 2.953-1.964.057-.137-.037-.29-.184-.305-.863-.087-1.795-.135-2.769-.135Z"/></svg></template><template id="ln-producthunt"><svg viewBox="0 0 24 24" fill="#ff8066" aria-hidden="true"><path d="M13.604 8.4h-3.405V12h3.405c.995 0 1.801-.806 1.801-1.801 0-.993-.805-1.799-1.801-1.799zM12 0C5.372 0 0 5.372 0 12s5.372 12 12 12 12-5.372 12-12S18.628 0 12 0zm1.604 14.4h-3.405V18H7.801V6h5.804c2.319 0 4.2 1.88 4.2 4.199 0 2.321-1.881 4.201-4.201 4.201z"/></svg></template><template id="ln-kofi"><svg viewBox="0 0 24 24" fill="#ff8e8b" aria-hidden="true"><path d="M11.351 2.715c-2.7 0-4.986.025-6.83.26C2.078 3.285 0 5.154 0 8.61c0 3.506.182 6.13 1.585 8.493 1.584 2.701 4.233 4.182 7.662 4.182h.83c4.209 0 6.494-2.234 7.637-4a9.5 9.5 0 0 0 1.091-2.338C21.792 14.688 24 12.22 24 9.208v-.415c0-3.247-2.13-5.507-5.792-5.87-1.558-.156-2.65-.208-6.857-.208m0 1.947c4.208 0 5.09.052 6.571.182 2.624.311 4.13 1.584 4.13 4v.39c0 2.156-1.792 3.844-3.87 3.844h-.935l-.156.649c-.208 1.013-.597 1.818-1.039 2.546-.909 1.428-2.545 3.064-5.922 3.064h-.805c-2.571 0-4.831-.883-6.078-3.195-1.09-2-1.298-4.155-1.298-7.506 0-2.181.857-3.402 3.012-3.714 1.533-.233 3.559-.26 6.39-.26m6.547 2.287c-.416 0-.65.234-.65.546v2.935c0 .311.234.545.65.545 1.324 0 2.051-.754 2.051-2s-.727-2.026-2.052-2.026m-10.39.182c-1.818 0-3.013 1.48-3.013 3.142 0 1.533.858 2.857 1.949 3.897.727.701 1.87 1.429 2.649 1.896a1.47 1.47 0 0 0 1.507 0c.78-.467 1.922-1.195 2.623-1.896 1.117-1.039 1.974-2.364 1.974-3.897 0-1.662-1.247-3.142-3.039-3.142-1.065 0-1.792.545-2.338 1.298-.493-.753-1.246-1.298-2.312-1.298"/></svg></template><template id="ln-figma"><svg viewBox="0 0 24 24" fill="#ff8a65" aria-hidden="true"><path d="M15.852 8.981h-4.588V0h4.588c2.476 0 4.49 2.014 4.49 4.49s-2.014 4.491-4.49 4.491zM12.735 7.51h3.117c1.665 0 3.019-1.355 3.019-3.019s-1.355-3.019-3.019-3.019h-3.117V7.51zm0 1.471H8.148c-2.476 0-4.49-2.014-4.49-4.49S5.672 0 8.148 0h4.588v8.981zm-4.587-7.51c-1.665 0-3.019 1.355-3.019 3.019s1.354 3.02 3.019 3.02h3.117V1.471H8.148zm4.587 15.019H8.148c-2.476 0-4.49-2.014-4.49-4.49s2.014-4.49 4.49-4.49h4.588v8.98zM8.148 8.981c-1.665 0-3.019 1.355-3.019 3.019s1.355 3.019 3.019 3.019h3.117V8.981H8.148zM8.172 24c-2.489 0-4.515-2.014-4.515-4.49s2.014-4.49 4.49-4.49h4.588v4.441c0 2.503-2.047 4.539-4.563 4.539zm-.024-7.51a3.023 3.023 0 0 0-3.019 3.019c0 1.665 1.365 3.019 3.044 3.019 1.705 0 3.093-1.376 3.093-3.068v-2.97H8.148zm7.704 0h-.098c-2.476 0-4.49-2.014-4.49-4.49s2.014-4.49 4.49-4.49h.098c2.476 0 4.49 2.014 4.49 4.49s-2.014 4.49-4.49 4.49zm-.097-7.509c-1.665 0-3.019 1.355-3.019 3.019s1.355 3.019 3.019 3.019h.098c1.665 0 3.019-1.355 3.019-3.019s-1.355-3.019-3.019-3.019h-.098z"/></svg></template><template id="ln-notion"><svg viewBox="0 0 24 24" fill="#ffffff" aria-hidden="true"><path d="M4.459 4.208c.746.606 1.026.56 2.428.466l13.215-.793c.28 0 .047-.28-.046-.326L17.86 1.968c-.42-.326-.981-.7-2.055-.607L3.01 2.295c-.466.046-.56.28-.374.466zm.793 3.08v13.904c0 .747.373 1.027 1.214.98l14.523-.84c.841-.046.935-.56.935-1.167V6.354c0-.606-.233-.933-.748-.887l-15.177.887c-.56.047-.747.327-.747.933zm14.337.745c.093.42 0 .84-.42.888l-.7.14v10.264c-.608.327-1.168.514-1.635.514-.748 0-.935-.234-1.495-.933l-4.577-7.186v6.952L12.21 19s0 .84-1.168.84l-3.222.186c-.093-.186 0-.653.327-.746l.84-.233V9.854L7.822 9.76c-.094-.42.14-1.026.793-1.073l3.456-.233 4.764 7.279v-6.44l-1.215-.139c-.093-.514.28-.887.747-.933zM1.936 1.035l13.31-.98c1.634-.14 2.055-.047 3.082.7l4.249 2.986c.7.513.934.653.934 1.213v16.378c0 1.026-.373 1.634-1.68 1.726l-15.458.934c-.98.047-1.448-.093-1.962-.747l-3.129-4.06c-.56-.747-.793-1.306-.793-1.96V2.667c0-.839.374-1.54 1.447-1.632z"/></svg></template><template id="tW"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3.600 6 3.600 9s-.6 6-3.600 9c-3-3-3.600-6-3.600-9s.6-6 3.600-9z"/></svg></template>
+<script type="application/json" id="seed">{"site": {"tagline": "Built for myself. Help yourself.", "x": "https://x.com/hany_sul", "email": "hani-a-@hotmail.com", "support": "https://ko-fi.com/hanisul/5"}, "projects": []}</script>
+<script>
+(()=>{'use strict';
+const $=i=>document.getElementById(i),SEED=JSON.parse($('seed').textContent),FILE='projects.json';
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const icon=i=>$(i).content.firstElementChild.cloneNode(true),OS=[...document.querySelectorAll('template[data-n]')].map(t=>[t.id.slice(3),t.dataset.n]),osn=Object.fromEntries(OS),
+  oss=p=>(p.os||[]).filter(k=>osn[k]);
+const clone=o=>JSON.parse(JSON.stringify(o));
+const store={get(k){try{return localStorage.getItem(k)}catch{return null}},set(k,v){try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch{}}};
+let data=null,admin=null,fresh={},editing=null,picked=null,busy=false,dirty=false;
+
+/* ---------- links ---------- */
+function link(v){v=(v||'').trim();if(!v)return'';
+  const m=v.match(/https?:\/\/\S+/i);if(m)v=m[0];else if(/^[\w-]+(\.[\w-]+)+(\/\S*)?$/.test(v))v='https://'+v;
+  try{const u=new URL(v);return /^https?:$/.test(u.protocol)?u.href:null}catch{return null}}
+/* the button shows the logo of whatever site the link belongs to */
+const SITES={'play.google.com':['ln-googleplay','Google Play'],'apps.apple.com':['ln-appstore','App Store'],'itunes.apple.com':['ln-appstore','App Store'],'testflight.apple.com':['ln-appstore','App Store'],'chromewebstore.google.com':['ln-googlechrome','متجر Chrome'],'chrome.google.com':['ln-googlechrome','متجر Chrome'],'addons.mozilla.org':['ln-firefoxbrowser','إضافات Firefox'],'f-droid.org':['ln-fdroid','F-Droid'],'gitlab.com':['ln-gitlab','GitLab'],'codeberg.org':['ln-codeberg','Codeberg'],'huggingface.co':['ln-huggingface','Hugging Face'],'npmjs.com':['ln-npm','npm'],'store.steampowered.com':['ln-steam','Steam'],'steamcommunity.com':['ln-steam','Steam'],'itch.io':['ln-itchdotio','itch.io'],'youtube.com':['ln-youtube','YouTube'],'youtu.be':['ln-youtube','YouTube'],'discord.com':['ln-discord','Discord'],'discord.gg':['ln-discord','Discord'],'instagram.com':['ln-instagram','Instagram'],'tiktok.com':['ln-tiktok','TikTok'],'reddit.com':['ln-reddit','Reddit'],'producthunt.com':['ln-producthunt','Product Hunt'],'ko-fi.com':['ln-kofi','Ko-fi'],'figma.com':['ln-figma','Figma'],'notion.so':['ln-notion','Notion'],'notion.site':['ln-notion','Notion'],'github.com':['tG','GitHub'],'x.com':['tX','X'],'twitter.com':['tX','X'],'t.me':['os-telegram','تيليجرام'],'telegram.me':['os-telegram','تيليجرام'],'hub.docker.com':['os-docker','Docker Hub'],'pypi.org':['os-python','PyPI'],'apps.microsoft.com':['os-windows','Microsoft Store']};
+function where(u){u=link(u);if(!u)return null;let d=new URL(u).hostname.toLowerCase().replace(/^www\./,'');
+  for(;d.includes('.');d=d.slice(d.indexOf('.')+1))if(SITES[d])return SITES[d];return null}
+const isX=u=>/^(www\.|mobile\.)?(x|twitter)\.com$/.test(new URL(u).hostname);
+
+/* ---------- view ---------- */
+const small=s=>s.replace(/\.(\w+)$/,'-s.$1');
+function picture(p,mini){
+  const none=()=>el('span','letter',(p.title||'؟').trim()[0]);if(!p.image)return none();
+  const i=el('img'),r=repoName(),raw=/^images\//.test(p.image)&&r?[`https://raw.githubusercontent.com/${r}/HEAD/${p.image}`]:[];i.alt='';i.decoding='async';
+  /* tried in order: the light copy (only if it belongs to this picture), the full one, then GitHub until the site updates */
+  const from=[...(mini&&p.thumb&&(p.thumb===small(p.image)||/^data:/.test(p.thumb))?[p.thumb]:[]),p.image,...raw];
+  const next=()=>{const s=from.shift();if(s)i.src=fresh[s]||s;else i.replaceWith(none())};
+  i.onerror=next;next();return i}
+/* soft colour from a picture, baked once into a tiny canvas so nothing is blurred while scrolling */
+function wash(i,sat,lum,fade){
+  const a=el('canvas'),b=el('canvas'),g=a.getContext('2d'),c=b.getContext('2d');a.width=8;a.height=10;b.width=48;b.height=60;
+  const t=el('canvas'),k=t.getContext('2d');t.width=64;t.height=80;k.drawImage(i,0,0,64,80);g.imageSmoothingQuality='high';g.drawImage(t,0,0,8,10);
+  try{const d=g.getImageData(0,0,8,10),v=d.data;for(let n=0;n<v.length;n+=4){const y=.3*v[n]+.59*v[n+1]+.11*v[n+2];for(let q=0;q<3;q++)v[n+q]=(y+(v[n+q]-y)*sat)*lum}g.putImageData(d,0,0)}catch{}
+  c.imageSmoothingQuality='high';c.drawImage(a,0,0,48,60);
+  if(fade){c.globalCompositeOperation='destination-in';for(const [x,y] of [[48,0],[0,60]]){const m=c.createLinearGradient(0,0,x,y);m.addColorStop(0,'#0000');m.addColorStop(.3,'#000');m.addColorStop(.7,'#000');m.addColorStop(1,'#0000');c.fillStyle=m;c.fillRect(0,0,48,60)}}
+  return b}
+/* any picture fits the 4:5 frame: near sizes fill it, others show whole over a soft wash of themselves */
+function frame(p,glow){
+  const v=el('span','cover'),i=picture(p,true);
+  if(p.image){const done=()=>{const q=i.naturalWidth/i.naturalHeight/.8;if(!q||v.dataset.ok)return;v.dataset.ok=1;
+      if(q<.96||q>1.05){v.classList.add('whole',q<1?'tall':'wide');i.style.setProperty('--w',50*Math.min(q,1/q)+'%');const s=wash(i,1.3,.7);s.className='soft';v.prepend(s)}
+      if(glow)glow.append(wash(i,2,1.5,true))};
+    i.addEventListener('load',done);if(i.complete)done()}
+  v.append(i);return v}
+/* each platform's logo peeks over the top edge of the poster, holding on to it */
+function peek(p,n){
+  const ks=oss(p).slice(0,5),w=el('span','peek');if(!ks.length)return w;
+  w.setAttribute('aria-hidden','true');w.classList.add('n'+ks.length);if(ks.length===1&&n%2)w.classList.add('far');
+  ks.forEach((k,i)=>{const o=el('span','pk pk-'+k),c=el('span','clip'),m=el('span','mv'),s=icon('os-'+k);
+    const box=$('os-'+k).dataset.b.split(' ').map(Number);s.setAttribute('viewBox',box.join(' '));
+    s.style.aspectRatio=box[2]+'/'+box[3];o.style.color=s.getAttribute('fill');o.style.setProperty('--i',i);
+    m.append(s);c.append(m);o.append(c);w.append(o)});
+  return w}
+const seen='IntersectionObserver'in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('go-peek');seen.unobserve(e.target)}}),{threshold:.9}):null;
+let drawn='';
+const keep=()=>store.set('hs_data',JSON.stringify(data));
+function render(){
+  const s=data.site={...SEED.site,...data.site};$('tag').textContent=s.tagline;
+  for(const [id,u] of [['iX',link(s.x)],['iM',s.email&&'mailto:'+s.email],['iK',link(s.support)]]){$(id).hidden=!u;if(u)$(id).href=u}
+  const now=JSON.stringify(data.projects);if(now!==drawn){drawn=now;$('grid').replaceChildren(...(data.projects.length?data.projects.map((p,n)=>{
+    const c=el('button','card'),g=el('span','glow'),v=frame(p,g),f=el('span','pane');c.style.setProperty('--n',Math.min(n,8));c.dataset.id=p.id;
+    if(n>7)v.lastChild.loading='lazy';
+    const b=el('span','name',p.title);b.dir='auto';const k=peek(p,n);f.append(g,v,k);if(seen)seen.observe(k);else k.classList.add('go-peek');c.append(f,b);
+    c.onclick=()=>{location.hash=p.id};return c}):[el('p','msg','ما فيه مشاريع للحين.')]));fit()}
+  document.body.classList.toggle('owner',!!admin);$('bar').hidden=!admin;$('enter').hidden=!!admin}
+/* one line always: long names get smaller, never wrap */
+function fit(){document.querySelectorAll('.name').forEach(n=>{let s=16;n.style.fontSize=s+'px';while(n.scrollWidth>n.clientWidth&&s>9)n.style.fontSize=(s-=.5)+'px'})}
+addEventListener('resize',fit);document.fonts&&document.fonts.ready.then(fit);
+function route(){
+  let id='';try{id=decodeURIComponent(location.hash.slice(1))}catch{}
+  const p=data&&data.projects.find(q=>q.id===id);
+  if(!p){if($('show').open)$('show').close();return}
+  $('sT').textContent=p.title;$('sI').replaceChildren(...(p.image?[picture(p,true)]:[]));
+  if(p.image&&p.thumb){const o=$('sI').firstChild,f=picture(p);f.addEventListener('load',()=>f.decode().catch(()=>{}).then(()=>{if(o.isConnected)o.replaceWith(f)}),{once:true})}
+  $('sD').textContent=p.desc||'';$('sD').hidden=!p.desc;
+  const a=[];
+  const add=(u,t,i,c)=>{u=link(u);if(!u)return;const e=el('a',c);e.href=u;e.target='_blank';e.rel='noopener';e.title=t;e.setAttribute('aria-label',t);e.append(icon(i));a.push(e)};
+  const w=where(p.link);
+  add(p.link,w?'افتح في '+w[1]:'افتح المشروع',w?w[0]:'tW','');add(p.tweet,'التغريدة في X','tX','tw');
+  $('sE').hidden=!admin;$('sE').onclick=()=>{unhash();openForm(p)};
+  $('sA').replaceChildren(...a);
+  if(!$('show').open)$('show').showModal();$('show').scrollTop=0}
+function unhash(){history.replaceState(null,'',location.pathname+location.search);if($('show').open)$('show').close()}
+addEventListener('hashchange',route);
+let tt;function toast(t){const e=$('toast');e.textContent=t;e.hidden=false;clearTimeout(tt);tt=setTimeout(()=>e.hidden=true,5000)}
+
+/* ---------- GitHub ---------- */
+function repoName(){if(admin)return admin.repo;const m=location.hostname.match(/^([\w-]+)\.github\.io$/i);if(!m)return'';
+  const seg=location.pathname.split('/')[1];return m[1]+'/'+(seg&&!/\.html?$/.test(seg)?seg:m[1]+'.github.io')}
+class GErr extends Error{constructor(s,m){super(m);this.status=s}}
+async function api(path,method='GET',body,a=admin){
+  let r;try{r=await fetch('https://api.github.com/repos/'+a.repo+path,{method,cache:'no-store',headers:{Accept:'application/vnd.github+json',Authorization:'Bearer '+a.key},body:body&&JSON.stringify(body)})}
+  catch{throw new GErr(0,'ما قدرت أوصل لـ GitHub. تأكد من الإنترنت وحاول مرة ثانية.')}
+  if(r.ok)return r.json();
+  let d='';try{d=(await r.json()).message||''}catch{}
+  throw new GErr(r.status,r.status===401?'المفتاح غلط أو انتهت مدته. سوّ مفتاح جديد وادخل فيه.':
+    r.status===403&&/rate limit/i.test(d)?'GitHub طلب نوقف شوي. حاول بعد دقائق.':
+    r.status===403?'المفتاح ما عنده صلاحية الكتابة. خلّ Contents على Read and write لهذا المستودع.':
+    r.status===404?'ما لقيت المستودع، أو المفتاح ما يشمله. تأكد من الاسم.':'GitHub رفض العملية ('+r.status+'). '+d)}
+const un64=s=>new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\s/g,'')),c=>c.charCodeAt(0)));
+const maybe=async p=>{try{return await p}catch(e){if(e.status===404)return null;throw e}};
+async function remote(ref){const f=await maybe(api('/contents/'+FILE+(ref?'?ref='+ref:'')));return f?JSON.parse(un64(f.content)):null}
+/* Reads the latest saved copy, applies one change, and saves the whole site as one fresh commit with no parents,
+   so the current version is complete and earlier versions leave the history. */
+async function save(change){
+  for(let n=0;;n++){
+    const ref='/git/ref/heads/'+admin.branch,head=(await api(ref)).object.sha,base=(await api('/git/commits/'+head)).tree.sha;
+    const d=await remote(head)||clone(SEED),files=d=>d.projects.flatMap(p=>[p.image,p.thumb]),had=files(d);
+    change(d);
+    const tree=[],shown={};
+    for(const p of d.projects){const stem=`images/${p.id}-${Date.now().toString(36)}`;
+      for(const [k,end] of [['image',''],['thumb','-s']]){const m=/^data:image\/(\w+);base64,(.+)$/.exec(p[k]||'');if(!m)continue;
+        const path=stem+end+'.'+(m[1]==='jpeg'?'jpg':m[1]),b=await api('/git/blobs','POST',{content:m[2],encoding:'base64'});
+        tree.push({path,mode:'100644',type:'blob',sha:b.sha});shown[path]=p[k];p[k]=path}
+      if(p.thumb&&p.thumb!==small(p.image))delete p.thumb}
+    const now=new Set(files(d)),gone=had.filter(i=>/^images\//.test(i||'')&&!now.has(i));
+    if(gone.length){const have=new Set((await maybe(api('/contents/images?ref='+head))||[]).map(f=>f.path));
+      for(const path of gone)if(have.has(path))tree.push({path,mode:'100644',type:'blob',sha:null})}
+    tree.push({path:FILE,mode:'100644',type:'blob',content:JSON.stringify(d,null,1)});
+    const t=await api('/git/trees','POST',{base_tree:base,tree}),c=await api('/git/commits','POST',{message:'Sketchpad',tree:t.sha,parents:[]});
+    if((await api(ref)).object.sha!==head){if(n<4)continue;throw new GErr(409,'فيه حفظ ثاني شغال. حاول مرة ثانية.')}
+    try{await api('/git/refs/heads/'+admin.branch,'PATCH',{sha:c.sha,force:true})}catch(e){if((e.status===422||e.status===409)&&n<2)continue;throw e}
+    Object.assign(fresh,shown);data=d;keep();return}}
+
+/* ---------- owner forms ---------- */
+const fail=(dlg,m)=>{const e=dlg.querySelector('.err');e.textContent=m||'';e.hidden=!m;if(m)e.scrollIntoView({block:'nearest'})};
+async function run(dlg,btn,word,job,done){
+  if(busy)return;busy=true;fail(dlg);const old=btn.textContent;if(word)btn.textContent=word;
+  const bs=[...dlg.querySelectorAll('button')];bs.forEach(b=>b.disabled=true);
+  let ok=false;try{await job();ok=true}catch(e){fail(dlg,e.message)}
+  busy=false;if(word)btn.textContent=old;bs.forEach(b=>b.disabled=false);
+  if(ok){dirty=false;dlg.close();render();if(done)toast(done)}}
+const LIVE='انحفظ. يظهر للزوار خلال دقيقة أو دقيقتين.';
+function openForm(p){editing=p||null;picked=null;dirty=false;fail($('form'));$('fImg').value='';
+  $('fH').textContent=p?'تعديل المشروع':'مشروع جديد';p=p||{};
+  $('fT').value=p.title||'';$('fO').replaceChildren(...OS.map(([k,n])=>{const b=el('button');b.type='button';b.dataset.k=k;b.append(icon('os-'+k),el('span','',n));b.setAttribute('aria-pressed',oss(p).includes(k));b.onclick=()=>{dirty=true;b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true')};return b}));$('fL').value=p.link||'';$('fW').value=p.tweet||'';$('fD').value=p.desc||'';
+  $('fP').replaceWith(Object.assign(p.image?frame(p):el('span','cover'),{id:'fP'}));
+  $('fTop').hidden=!editing||data.projects[0].id===editing.id;$('fX').hidden=!editing;$('fX').textContent='حذف المشروع';delete $('fX').dataset.sure;
+  $('form').showModal();$('form').scrollTop=0}
+async function shrink(file){
+  const url=URL.createObjectURL(file);
+  try{const i=new Image();i.src=url;await i.decode();const k=Math.min(1,1200/Math.max(i.naturalWidth,i.naturalHeight));
+    const c=el('canvas');c.width=Math.round(i.naturalWidth*k);c.height=Math.round(i.naturalHeight*k);
+    const g=c.getContext('2d');g.fillStyle='#081230';g.fillRect(0,0,c.width,c.height);g.drawImage(i,0,0,c.width,c.height);
+    const out=c=>{const w=c.toDataURL('image/webp',.82);return w.startsWith('data:image/webp')?w:c.toDataURL('image/jpeg',.85)};
+    const z=Math.min(1,600/c.width),s=el('canvas');s.width=Math.round(c.width*z);s.height=Math.round(c.height*z);const y=s.getContext('2d');y.imageSmoothingQuality='high';y.drawImage(c,0,0,s.width,s.height);
+    return{image:out(c),thumb:out(s)}}
+  finally{URL.revokeObjectURL(url)}}
+$('fImg').onchange=async e=>{const f=e.target.files[0];if(!f)return;fail($('form'));$('fS').disabled=true;
+  try{picked=await shrink(f);dirty=true;$('fP').replaceWith(Object.assign(frame(picked),{id:'fP'}))}catch{e.target.value='';fail($('form'),'ما قدرت أفتح هذي الصورة. جرّب صورة JPG أو PNG.')}
+  if(!busy)$('fS').disabled=false};
+$('form').firstElementChild.onsubmit=e=>{e.preventDefault();
+  const v={title:$('fT').value.trim(),os:[...$('fO').querySelectorAll('[aria-pressed=true]')].map(b=>b.dataset.k),link:link($('fL').value),tweet:link($('fW').value),desc:$('fD').value.trim()};
+  if(!v.title)return fail($('form'),'اكتب عنوان المشروع.');
+  if(v.link===null)return fail($('form'),'رابط المشروع غير صحيح.');
+  if(v.tweet===null||(v.tweet&&!isX(v.tweet)))return fail($('form'),'رابط التغريدة لازم يكون من x.com.');
+  if(!v.link&&!v.tweet)return fail($('form'),'حط رابط المشروع أو رابط التغريدة.');
+  if(picked)Object.assign(v,picked);
+  const id=editing?editing.id:'p'+Date.now().toString(36);
+  run($('form'),$('fS'),'جاري النشر…',()=>save(d=>{const o=d.projects.find(q=>q.id===id);
+    if(o)Object.assign(o,v);else d.projects.unshift({id,image:'',...v})}),LIVE)};
+$('fTop').onclick=()=>{const id=editing.id;run($('form'),$('fTop'),'جاري النقل…',()=>save(d=>{const i=d.projects.findIndex(q=>q.id===id);if(i>0)d.projects.unshift(d.projects.splice(i,1)[0])}),LIVE)};
+$('fX').onclick=()=>{const b=$('fX');if(!b.dataset.sure){b.dataset.sure=1;b.textContent='متأكد؟ اضغط مرة ثانية للحذف';return}
+  const id=editing.id;run($('form'),b,'جاري الحذف…',()=>save(d=>{d.projects=d.projects.filter(q=>q.id!==id)}),'انحذف. يختفي عن الزوار خلال دقيقة أو دقيقتين.')};
+$('add').onclick=()=>openForm();
+$('edsite').onclick=()=>{const s=data.site;dirty=false;fail($('site'));$('wG').value=s.tagline;$('wX').value=s.x;$('wM').value=s.email;$('wK').value=s.support;$('wF').textContent='امسح المفتاح من هذا الجهاز';delete $('wF').dataset.sure;$('site').showModal()};
+$('site').firstElementChild.onsubmit=e=>{e.preventDefault();
+  const s={tagline:$('wG').value.trim(),x:link($('wX').value),email:$('wM').value.trim(),support:link($('wK').value)};
+  if(s.email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s.email))return fail($('site'),'البريد غير صحيح.');
+  if([s.x,s.support].includes(null))return fail($('site'),'واحد من الروابط غير صحيح.');
+  run($('site'),e.submitter||$('site').querySelector('.main'),'جاري النشر…',()=>save(d=>{d.site=s}),LIVE)};
+/* the key stays in this browser until it expires or the owner removes it */
+async function resume(){
+  let a=null;try{a=JSON.parse(store.get('hs_owner'))}catch{}
+  if(!a)return'none';
+  admin=a;try{data=await remote()||clone(SEED);store.set('hs_off',null);return'in'}
+  catch(e){admin=null;if(e.status===401){store.set('hs_owner',null);return'none'}return e.message}}
+$('enter').onclick=async()=>{if(busy)return;busy=true;const s=await resume();busy=false;
+  if(s==='in')return render();if(s!=='none')return toast(s);
+  dirty=false;fail($('login'));$('lK').value='';$('login').showModal()};
+$('login').firstElementChild.onsubmit=e=>{e.preventDefault();
+  const a={repo:repoName()||'hani-sul/hani-sul.github.io',key:$('lK').value.trim()};
+  if(!a.key)return $('lK').focus();
+  run($('login'),$('login').querySelector('.main'),null,async()=>{try{
+    a.branch=(await api('','GET',null,a)).default_branch;
+    await api('/git/blobs','POST',{content:'ok',encoding:'utf-8'},a); /* proves the key can write */
+    admin=a;try{data=await remote()||clone(SEED)}catch(x){admin=null;throw x}
+    store.set('hs_owner',JSON.stringify(a));store.set('hs_off',null);try{navigator.storage.persist()}catch{}}catch(x){throw new Error(x.status===0?'Offline':'Denied'+(x.status?' '+x.status:''))}},'دخلت. تقدر تضيف وتعدّل.')};
+$('out').onclick=()=>{admin=null;store.set('hs_off','1');render();toast('طلعت من التعديل. اضغط القفل وترجع بدون مفتاح.')};
+$('wF').onclick=()=>{const b=$('wF');if(!b.dataset.sure){b.dataset.sure=1;b.textContent='متأكد؟ اضغط مرة ثانية';return}
+  admin=null;store.set('hs_owner',null);store.set('hs_off',null);dirty=false;$('site').close();render();toast('انمسح المفتاح من هذا الجهاز.')};
+document.querySelectorAll('dialog').forEach(d=>{
+  const shut=()=>{if(busy)return;if(d===$('show')){unhash();return}
+    if(dirty&&!confirm('عندك تعديل ما انحفظ. تطلع بدون حفظ؟'))return;dirty=false;d.close()};
+  d.addEventListener('input',()=>dirty=true);
+  d.addEventListener('cancel',e=>{if(e.target!==d)return;e.preventDefault();shut()});
+  d.addEventListener('click',e=>{if(e.target===d&&(d===$('show')||d===$('share'))||e.target.closest('[data-close]'))shut()})});
+
+/* mail: opens the visitor's mail app; if none opens, hands them the address instead */
+$('iM').addEventListener('click',()=>{let left=false;const go=()=>left=true;
+  addEventListener('blur',go,{once:true});document.addEventListener('visibilitychange',go,{once:true});
+  setTimeout(async()=>{removeEventListener('blur',go);document.removeEventListener('visibilitychange',go);if(left||document.hidden)return;
+    const m=data.site.email;let ok=false;try{await navigator.clipboard.writeText(m);ok=true}catch{}
+    toast((ok?'انتسخ البريد: ':'البريد: ')+'\u2066'+m+'\u2069')},1500)});
+
+/* share: copy the link, the common apps, or the phone's own share list */
+const HOME=/\.github\.io$/.test(location.hostname)?location.origin+location.pathname:'https://hani-sul.github.io/';
+$('hT').firstElementChild.append(icon('os-telegram'));$('hX').firstElementChild.append(icon('tX'));$('hM').hidden=!navigator.share;
+$('iS').onclick=()=>{const u=encodeURIComponent(HOME); /* the link alone: its preview card already carries the words */
+  $('hW').href='https://wa.me/?text='+u;$('hT').href='https://t.me/share/url?url='+u;$('hX').href='https://x.com/intent/tweet?url='+encodeURIComponent(HOME+'?x'); /* X keeps a link's old card for days; ?x is a link it has not seen */
+  $('share').showModal()};
+for(const i of['hW','hT','hX'])$(i).addEventListener('click',()=>setTimeout(()=>$('share').close(),300));
+$('hC').onclick=async()=>{let ok=false;try{await navigator.clipboard.writeText(HOME);ok=true}catch{}$('share').close();toast((ok?'انتسخ الرابط: ':'الرابط: ')+'\u2066'+HOME+'\u2069')};
+$('hM').onclick=async()=>{try{await navigator.share({url:HOME});$('share').close()}catch{}};
+
+/* visitors get no long-press menu, copying or dragging; the signed-in owner does */
+for(const t of['contextmenu','copy','cut','dragstart','selectstart'])document.addEventListener(t,e=>{const n=e.target;if(!admin&&!(n.closest&&n.closest('input,textarea')))e.preventDefault()});
+
+/* ---------- start ---------- */
+(async()=>{
+  try{const d=JSON.parse(store.get('hs_data'));if(d&&Array.isArray(d.projects)&&d.site){data=d;render();route()}}catch{data=null}
+  let ok=false;
+  if(!store.get('hs_off')){const s=await resume();ok=s==='in';if(!ok&&s!=='none')toast(s)}
+  if(!ok)try{const r=await fetch(FILE,{cache:'no-cache'});if(r.ok)data=await r.json();else if(r.status!==404)throw 0;ok=true}catch{}
+  if(ok&&data)keep();
+  if(!data&&!ok&&/\.github\.io$/.test(location.hostname)){$('tag').textContent=SEED.site.tagline;$('grid').replaceChildren(el('p','msg','ما قدرت أحمّل المشاريع. حدّث الصفحة.'));return}
+  data=data||clone(SEED);render();route();
+  if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{})})();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+{
+  "id": "/",
+  "name": "Sketchpad",
+  "short_name": "Sketchpad",
+  "description": "مشاريع أنشأتها ونشرتها للفائدة",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#161719",
+  "theme_color": "#040a1f",
+  "icons": [
+    {
+      "src": "/assets/sketchpad-maskable-256.png",
+      "sizes": "256x256",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/assets/sketchpad-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/sketchpad-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
